@@ -1,6 +1,6 @@
 "use client";
 
-import { catchError, type ErrorInfo } from "next/error";
+import { unstable_catchError as catchError, type ErrorInfo } from "next/error";
 
 function ErrorFallback(props: { title: string }, { error, retry }: ErrorInfo) {
   const message = error instanceof Error ? error.message : String(error);
