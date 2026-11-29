@@ -17,8 +17,8 @@ export default function Footer() {
   }, []);
 
   const links = isArabic
-    ? [["الرئيسية", "/"], ["الأقسام", "/category"], ["المنتجات", "/product/search"], ["من نحن", "/about-us"], ["تواصل معنا", "/contact-us"]]
-    : [["Home", "/"], ["Categories", "/category"], ["Products", "/product/search"], ["About us", "/about-us"], ["Contact", "/contact-us"]];
+    ? [["الرئيسية", "/"], ["الأقسام", "/category"], ["المنتجات", "/product/search"], ["من نحن", "/about-us"], ["الأسئلة الشائعة", "/faq"], ["الخصوصية", "/privacy-policy"], ["الشروط", "/terms-of-service"], ["تواصل معنا", "/contact-us"]]
+    : [["Home", "/"], ["Categories", "/category"], ["Products", "/product/search"], ["About us", "/about-us"], ["FAQ", "/faq"], ["Privacy", "/privacy-policy"], ["Terms", "/terms-of-service"], ["Contact", "/contact-us"]];
 
   return (
     <footer className="border-t border-amber-100 bg-[#fffdf7] dark:bg-neutral-950">
