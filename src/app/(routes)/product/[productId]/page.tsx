@@ -18,7 +18,7 @@ export default async function ProductDetailsPage({
 }) {
   const { productId } = await params;
   const product = catalogProducts.find((item) => item.id === productId);
-  if (!product) notFound();
+  if (!product) return notFound();
 
   return (
     <section className="page-enter bg-white py-12 sm:py-24">
