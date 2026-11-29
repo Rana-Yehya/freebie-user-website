@@ -2,14 +2,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
 const AUTH_ROUTES = ["/login", "register"];
-const PRIVATE_ROUTES = ["/cart", "/order*", "/profile", "/checkout"];
+const PRIVATE_ROUTES = ["/order", "/profile", "/checkout"];
 
 export default async function middleware(request: NextRequest) {
     const token = request.cookies.get("token")?.value;
     // console.log("token", token);
     const url = request.nextUrl.clone();
     const pathname = url.pathname;
-    console.log("pathname", pathname);
 
     if (token && AUTH_ROUTES.some((path) => pathname.startsWith(path))) {
         url.pathname = "/";

@@ -1,7 +1,7 @@
 import HomeMainImage from "./_components/home-main-image";
 import HomeReasonsToBuy from "./_components/home-reasons-to-buy";
 
-import FAQMenuHome from "./_components/faq/faq-menu-home";
+import HomeGiftPlans from "./_components/home-gift-plans";
 import HomeProducts from "./_components/products/home-products";
 
 export default function Home() {
@@ -16,8 +16,7 @@ export default function Home() {
       {/* Products Carousel Section */}
       <HomeProducts />
 
-      {/* Hide scrollbar globally */}
-      <FAQMenuHome />
+      <HomeGiftPlans />
     </>
   );
 }

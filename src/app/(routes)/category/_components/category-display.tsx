@@ -6,47 +6,31 @@ import Link from "next/link";
 export default function CategoryDisplay() {
   // THE SMART COLLAGE ALGORITHM
   // Maps the exact number of subcategories to a perfectly justified, asymmetric grid layout.
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
+  const [isArabic, setIsArabic] = useState(false);
 
-  useEffect(() => {
-    handleSearch();
-  }, []);
   const handleSearch = async () => {
-    setLoading(true);
-    setError(null);
-    setSuccess(null);
-    setCategories([]);
     try {
       const response = await fetch("/api/category");
-      console.log(typeof response);
-      console.log(response);
       const data = await response.json();
-      if (!data?.isSuccess) {
-        throw new Error(
-          data?.message || "Something went wrong. Please try again.",
-        );
-      } else {
-        setCategories(data?.data ?? []);
-        setSuccess(data.message ?? "We'll get back to you within 24 hours.");
-        setError(null);
-      }
-
-      // Success
-
-      // Optionally redirect after delay
-      // setTimeout(() => {
-      //   router.push("/");
-      // }, 3000);
-    } catch (err: any) {
-      setError(err.message || "Failed to send message. Please try again.");
-      setSuccess(null);
-    } finally {
-      setLoading(false);
+      setCategories(data?.isSuccess ? data.data ?? [] : []);
+    } catch {
+      setCategories([]);
     }
   };
+
+  useEffect(() => {
+    const syncLanguage = () => setIsArabic(document.cookie.includes("freebie_language=ar"));
+    const frame = requestAnimationFrame(() => {
+      syncLanguage();
+      void handleSearch();
+    });
+    window.addEventListener("freebie-cart-change", syncLanguage);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("freebie-cart-change", syncLanguage);
+    };
+  }, []);
   const getCollagePattern = (totalCount: number) => {
     // Base patterns to mix and match
     const full = ["md:col-span-12"]; // 1 item
@@ -103,9 +87,23 @@ export default function CategoryDisplay() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex gap-2 border-b border-slate-300 pb-4">
-        <h1 className="text-2xl font-bold text-slate-900 flex-1">Categories</h1>
+        <h1 className="text-2xl font-bold text-slate-900 flex-1">{isArabic ? "الأقسام" : "Categories"}</h1>
       </div>
-      <div className="max-w-7xl mx-auto p-4 md:p-8 bg-gray-50 min-h-screen space-y-16">
+      <div className="max-w-7xl mx-auto p-4 md:p-8 bg-[#fffaf0] min-h-screen space-y-10">
+        <section aria-label={isArabic ? "تسوق حسب المجموعة" : "Shop by collection"} className="grid gap-4 sm:grid-cols-2">
+          <Link href="/product/search?name=coloring" className="group rounded-[2rem] border border-amber-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <span className="text-xs font-bold uppercase tracking-[.18em] text-amber-700">{isArabic ? "لحظات إبداعية صغيرة" : "Creative little moments"}</span>
+            <h2 className="mt-3 text-2xl font-bold text-slate-900">{isArabic ? "كتب تلوين للأطفال" : "Kids’ coloring books"}</h2>
+            <p className="mt-2 text-slate-600">{isArabic ? "لوّن وتخيّل واصنع شيئاً رائعاً." : "Color, imagine, and make something wonderful."}</p>
+            <span className="mt-5 inline-flex rounded-full bg-[#f8c928] px-5 py-2 font-semibold text-slate-900">{isArabic ? "تصفّح الكتب" : "Browse books"}</span>
+          </Link>
+          <Link href="/product/search?name=accessories" className="group rounded-[2rem] border border-amber-200 bg-[#fff1c7] p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <span className="text-xs font-bold uppercase tracking-[.18em] text-amber-800">{isArabic ? "لمسة من البريق" : "A little sparkle"}</span>
+            <h2 className="mt-3 text-2xl font-bold text-slate-900">{isArabic ? "إكسسوارات للفتيات" : "Accessories for girls"}</h2>
+            <p className="mt-2 text-slate-700">{isArabic ? "تفاصيل جميلة لمغامرات كل يوم." : "Sweet finishing touches for everyday adventures."}</p>
+            <span className="mt-5 inline-flex rounded-full bg-[#f8c928] px-5 py-2 font-semibold text-slate-900">{isArabic ? "تصفّحي الإكسسوارات" : "Browse accessories"}</span>
+          </Link>
+        </section>
         {categories.map((category) => {
           const subCount = category?.subcategories?.length ?? 0;
           const patternMap = getCollagePattern(subCount);

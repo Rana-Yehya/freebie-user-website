@@ -3,8 +3,16 @@ import CustomButton from "@/components/ui/custom-button";
 import HomeSubtitle from "./home-subtitle";
 import HomeMainImageText from "./home-main-image-text";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 export default function HomeMainImage() {
   const router = useRouter();
+  const [isArabic, setIsArabic] = useState(false);
+  useEffect(() => {
+    const syncLanguage = () => setIsArabic(document.cookie.includes("freebie_language=ar"));
+    syncLanguage();
+    window.addEventListener("freebie-cart-change", syncLanguage);
+    return () => window.removeEventListener("freebie-cart-change", syncLanguage);
+  }, []);
   return (
     <section className="bg-white dark:bg-neutral-950 overflow-hidden">
       <div className="max-w-8xl mx-auto">
@@ -34,14 +42,25 @@ export default function HomeMainImage() {
 
           {/* <!-- Content Overlay --> */}
           <div className="text-center max-w-3xl mx-auto mb-12 absolute bottom-0 left-0 right-0 p-6 sm:p-10 lg:p-12">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-[1.1]">
-              <HomeMainImageText title="The" />
-              <HomeMainImageText title="Best" />
-              <HomeMainImageText title="Feelings" />
-              <HomeMainImageText title="Are" />
-
-              <HomeMainImageText title="Always" />
-              <HomeMainImageText title="HERE" className="text-primary" />
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1]">
+              {isArabic ? (
+                <>
+                  <HomeMainImageText title="أجمل" />
+                  <HomeMainImageText title="المشاعر" />
+                  <HomeMainImageText title="تكون" />
+                  <HomeMainImageText title="دائماً" />
+                  <HomeMainImageText title="هنا" className="text-primary" />
+                </>
+              ) : (
+                <>
+                  <HomeMainImageText title="The" />
+                  <HomeMainImageText title="Best" />
+                  <HomeMainImageText title="Feelings" />
+                  <HomeMainImageText title="Are" />
+                  <HomeMainImageText title="Always" />
+                  <HomeMainImageText title="HERE" className="text-primary" />
+                </>
+              )}
             </h1>
 
             <HomeSubtitle />
@@ -76,7 +95,7 @@ export default function HomeMainImage() {
                 onClick={() => {
                   router.push("/category");
                 }}
-                title="View Collection"
+                title={isArabic ? "تسوق المجموعة" : "View Collection"}
                 className="w-fit bg-primary hover:cursor-pointer hover:border-neutral-200 hover:bg-[#f5a80a] hover:text-white"
               />
               <CustomButton
@@ -84,7 +103,7 @@ export default function HomeMainImage() {
                 onClick={() => {
                   router.push("/about-us");
                 }}
-                title="Watch Our Story"
+                title={isArabic ? "قصتنا" : "Watch Our Story"}
                 className="bg-transparent text-background lg:flex text-sm font-medium transition-all text-neutral-600 hover:text-[#fbb72c] relative after:absolute after:bottom-0 after:-translate-x-1/2 hover:after:w-full after:left-1/2 after:w-0 after:h-0.5 after:bg-[#fbb72c] hover:after:w-full after:transition-all px-3 py-2 hidden lg:flex px-3 py-2 text-sm font-medium transition hover:text-primary text-white inline-flex items-center gap-2 hover:gap-3 transition-all duration-300"
               />
             </div>

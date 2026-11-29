@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import HeaderNavItem from "./header-nav-item";
 import SideMenu from "./side-menu";
 import HeaderButtons from "./header-buttons";
-import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import LogoutAlert from "../alerts/logout-alert";
 import { Info } from "../../../types/info";
+import OrderDock from "./order-dock";
 
 export default function Header({
   isAuthenticated,
@@ -18,7 +18,8 @@ export default function Header({
   const [menuClicked, setMenuClicked] = useState(false);
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
-  const router = useRouter();
+  const [isDark, setIsDark] = useState(false);
+  const [language, setLanguage] = useState("en");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -30,6 +31,32 @@ export default function Header({
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    const dark = document.cookie.includes("freebie_theme=dark");
+    const lang = document.cookie.includes("freebie_language=ar") ? "ar" : "en";
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    requestAnimationFrame(() => {
+      setIsDark(dark);
+      setLanguage(lang);
+    });
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    document.cookie = `freebie_theme=${next ? "dark" : "light"}; path=/; max-age=31536000; samesite=lax`;
+  };
+
+  const toggleLanguage = () => {
+    const next = language === "en" ? "ar" : "en";
+    setLanguage(next);
+    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+    document.cookie = `freebie_language=${next}; path=/; max-age=31536000; samesite=lax`;
+    window.dispatchEvent(new Event("freebie-cart-change"));
+  };
 
   const handleMenuClick = () => {
     setMenuClicked(!menuClicked);
@@ -61,8 +88,8 @@ export default function Header({
       // router.refresh();
 
       // router.push("/");
-    } catch (err: any) {
-      console.error("Logout failed:", err.message);
+    } catch (err: unknown) {
+      console.error("Logout failed:", err instanceof Error ? err.message : "Unknown logout error");
       // Reopen dialog with error state if needed
       setShowLogoutDialog(true);
     } finally {
@@ -104,12 +131,12 @@ export default function Header({
               <Link
                 href="/"
                 title="Home"
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-white shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
+                className="flex size-12 items-center justify-center rounded-full bg-white shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
               >
                 <img
-                  src="/logo.png"
-                  alt="Logo"
-                  className="h-auto w-auto max-h-8 max-w-8 object-contain"
+                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Profile-round-KPi2mzDDmStjKjOjwbiTLuoOBBjqXg.png"
+                  alt="Freebie bee and gift logo"
+                  className="h-auto w-auto max-h-10 max-w-10 object-contain"
                 />
               </Link>
             </div>
@@ -118,26 +145,26 @@ export default function Header({
             <nav className="hidden lg:flex items-center justify-center flex-1">
               <ul className="flex items-center gap-1">
                 <li>
-                  <HeaderNavItem href="/" title="Home" scrolled={scrolled} />
+                  <HeaderNavItem href="/" title={language === "ar" ? "الرئيسية" : "Home"} scrolled={scrolled} />
                 </li>
                 <li>
                   <HeaderNavItem
                     href="/about-us"
-                    title="About"
+                    title={language === "ar" ? "من نحن" : "About"}
                     scrolled={scrolled}
                   />
                 </li>
                 <li>
                   <HeaderNavItem
                     href="/product/search"
-                    title="Products"
+                    title={language === "ar" ? "المنتجات" : "Products"}
                     scrolled={scrolled}
                   />
                 </li>
                 <li>
                   <HeaderNavItem
                     href="/contact-us"
-                    title="Contact Us"
+                    title={language === "ar" ? "تواصل معنا" : "Contact Us"}
                     scrolled={scrolled}
                   />
                 </li>
@@ -148,7 +175,10 @@ export default function Header({
             <div className="flex items-center gap-x-10 justify-self-end">
               <span className="hidden lg:block h-4 w-[1px] bg-neutral-300"></span>
 
-              <div className="flex items-center gap-x-3 lg:gap-x-2">
+              <div className="flex items-center gap-2 lg:gap-x-2">
+                <a href="https://wa.me/?text=Hello%20Freebie" target="_blank" rel="noreferrer" aria-label={language === "ar" ? "تحدث معنا على واتساب" : "Chat with us on WhatsApp"} title="WhatsApp" className="inline-flex size-9 items-center justify-center rounded-full bg-[#f8c928] text-[10px] font-extrabold text-slate-900 hover:bg-[#eeb51b]">WA</a>
+                <button type="button" onClick={toggleTheme} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} className="rounded-full border border-amber-200 bg-[#fffaf0] px-3 py-2 text-xs font-bold text-slate-800 hover:bg-amber-100">{language === "ar" ? (isDark ? "الوضع الفاتح" : "الوضع الداكن") : isDark ? "Light" : "Dark"}</button>
+                <button type="button" onClick={toggleLanguage} aria-label={language === "ar" ? "Switch language to English" : "تغيير اللغة إلى العربية"} className="rounded-full border border-amber-200 bg-[#fffaf0] px-3 py-2 text-xs font-bold text-slate-800 hover:bg-amber-100">{language === "ar" ? "EN" : "عربي"}</button>
                 {isAuthenticated ? (
                   <>
                     {/* Cart Button */}
@@ -213,7 +243,12 @@ export default function Header({
                     </button>
                   </>
                 ) : (
-                  <HeaderButtons scrolled={scrolled} />
+                  <>
+                    <Link href="/cart" aria-label={language === "ar" ? "سلة التسوق" : "Shopping cart"} className="hidden rounded-full p-2 hover:bg-amber-100 lg:inline-flex">
+                      <img src="/cart.svg" alt="" width={20} height={20} />
+                    </Link>
+                    <HeaderButtons scrolled={scrolled} language={language} />
+                  </>
                 )}
 
                 {/* Mobile Menu Button */}
@@ -255,11 +290,13 @@ export default function Header({
       {/* Sidebar - Rendered outside header */}
       {menuClicked && (
         <SideMenu
+          language={language}
           onClick={() => {
             setMenuClicked(false);
           }}
         />
       )}
+      {pathname !== "/cart" && <OrderDock />}
     </>
   );
 }

@@ -7,7 +7,6 @@ import RatingDisplay from "@/components/ui/rating-display";
 import { ProductItem } from "../../../../../types/product";
 import { useState } from "react";
 import { ProductVariant } from "../../../../../types/product-variant";
-import { Info } from "../../../../../types/info";
 import SuccessAlert from "@/components/shared/alerts/success-alert";
 import ErrorAlert from "@/components/shared/alerts/error-alert";
 import { useRouter } from "next/navigation";
@@ -19,6 +18,18 @@ import ProductCategoryAndSubcategory from "./product-category-and-subcategory";
 
 interface ProductDetailsProps {
   product: ProductItem;
+}
+
+type SavedOrderItem = { id: string; name: string; price: number; quantity: number };
+
+function readSavedOrder(): SavedOrderItem[] {
+  const value = document.cookie.split("; ").find((entry) => entry.startsWith("freebie_order="))?.split("=").slice(1).join("=");
+  if (!value) return [];
+  try { return JSON.parse(decodeURIComponent(value)) as SavedOrderItem[]; } catch { return []; }
+}
+
+function writeSavedOrder(items: SavedOrderItem[]) {
+  document.cookie = `freebie_order=${encodeURIComponent(JSON.stringify(items))}; path=/; max-age=2592000; samesite=lax`;
 }
 
 export default function ProductDetails({ product }: ProductDetailsProps) {
@@ -62,11 +73,6 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   // Calculate rating from reviews
   const rating = product.avgRating || 0;
   const reviewCount = product.reviewsCount || 0;
-  const redirectToLogin = () => {
-    const currentPath = window.location.pathname;
-
-    router.push(`/login?redirect=${encodeURIComponent(currentPath)}`);
-  };
   const handleQuantityChange = (type: "increase" | "decrease") => {
     if (type === "increase") {
       setQuantity((prev) => prev + 1);
@@ -74,48 +80,22 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
       setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
     }
   };
-  const handleAddToCart = async (isAddToCart: boolean) => {
+  const handleAddToCart = async () => {
     setLoadingCart(true);
     setError(null);
     setSuccess(null);
-
     try {
-      const response = await fetch("/api/product", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          productVariantId: selectedVariant?.id,
-          quantity: quantity,
-        }),
-      });
-      const data: Info = await response.json();
-
-      if (!data.isSuccess) {
-        if (response.status === 401) {
-          redirectToLogin();
-        }
-        throw new Error(
-          data.message || "Something went wrong. Please try again.",
-        );
-      } else {
-        setSuccess(data.message ?? "We'll get back to you within 24 hours.");
-        setError(null);
-        if (isAddToCart == false) {
-          setTimeout(() => {
-            router.push("/cart");
-          }, 3000);
-        }
-      }
-
-      // Success
-
-      // Optionally redirect after delay
-      // setTimeout(() => {
-      //   router.push("/");
-      // }, 3000);
-    } catch (err: any) {
-      setError(err.message || "Failed to send message. Please try again.");
-      setSuccess(null);
+      const current = readSavedOrder();
+      const id = selectedVariant?.id ?? product.id ?? productName;
+      const existing = current.find((item) => item.id === id);
+      const updated = existing
+        ? current.map((item) => item.id === id ? { ...item, quantity: item.quantity + quantity } : item)
+        : [...current, { id, name: productName, price: product.price ?? 0, quantity }];
+      writeSavedOrder(updated);
+      window.dispatchEvent(new Event("freebie-cart-change"));
+      setSuccess("Added to your order. Review it in the basket at the bottom of the page.");
+    } catch {
+      setError("Could not save this item. Please try again.");
     } finally {
       setLoadingCart(false);
     }
@@ -253,11 +233,11 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 className="w-full h-14 rounded-full border-2 border-slate-300 text-black font-semibold hover:border-primary hover:bg-primary/5 hover:text-primary transition-all duration-300 flex items-center justify-center gap-2"
                 title="Add to Cart"
                 disabled={loadingCart}
-                onClick={() => handleAddToCart(true)}
+                onClick={handleAddToCart}
               />
 
               <CustomButton
-                onClick={() => handleAddToCart(false)}
+                onClick={handleAddToCart}
                 data-motion="button"
                 className="w-full h-14 bg-primary font-semibold hover:bg-honey hover:text-white transition-all duration-300"
                 title={`Buy Now — $${((product.price ?? 0) * quantity).toFixed(2)}`}

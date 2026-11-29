@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Marhey } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/shared/header/header";
@@ -13,9 +13,15 @@ const marhey = Marhey({
 export const metadata: Metadata = {
   title: {
     template: "%s | Freebie Gifts",
-    default: "Home | Freebie Gifts",
+    default: "Freebie Gifts | Little surprises, lots of joy",
   },
-  description: "Freebie Gifts",
+  description: "Thoughtful gifts, playful coloring books, and lovely accessories to make every occasion sweeter.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#fffaf0",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default async function RootLayout({
