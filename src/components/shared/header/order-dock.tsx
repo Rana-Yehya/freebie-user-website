@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 type OrderItem = { id: string; name: string; price: number; quantity: number; imageUrl?: string; giftMessage?: string };
 const GIFT_CARD_ID = "freebie-gift-card";
@@ -18,7 +19,7 @@ function readItems(): OrderItem[] {
   try { return JSON.parse(decodeURIComponent(value)) as OrderItem[]; } catch { return []; }
 }
 
-export default function OrderDock() {
+export default function OrderDock({ onClose }: { onClose: () => void }) {
   const [items, setItems] = useState<OrderItem[]>([]);
   const [expanded, setExpanded] = useState(false);
   const [language, setLanguage] = useState("en");
@@ -42,9 +43,10 @@ export default function OrderDock() {
   const message = `${isArabic ? "مرحباً، أود طلب:" : "Hello, I would like to order:"}\n${items.map((item) => `${item.name} × ${item.quantity} — ${item.price * item.quantity} EGP${item.giftMessage ? `\n${isArabic ? "رسالة البطاقة" : "Gift note"}: ${item.giftMessage}` : ""}`).join("\n")}\n${isArabic ? "الإجمالي" : "Total"}: ${total} EGP`;
 
   return (
-    <aside className="fixed bottom-4 left-1/2 z-40 w-[min(94vw,620px)] -translate-x-1/2 rounded-3xl border border-amber-200 bg-[#fffaf0] p-3 shadow-[0_16px_50px_rgba(97,71,18,.2)]" aria-label={isArabic ? "سلة الطلب" : "Order basket"}>
+    <aside className="fixed bottom-4 left-1/2 z-40 w-[min(94vw,620px)] -translate-x-1/2 rounded-3xl border border-amber-200 bg-[#fffaf0] p-3 pr-12 shadow-[0_16px_50px_rgba(97,71,18,.2)] animate-dock-in" aria-label={isArabic ? "سلة الطلب" : "Order basket"}>
+      <button type="button" onClick={onClose} aria-label={isArabic ? "إغلاق سلة الطلب" : "Close order basket"} className="absolute right-3 top-3 z-20 rounded-full px-2 py-1 text-lg leading-none text-slate-600 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">×</button>
       {expanded && <div className="mb-3 max-h-64 overflow-y-auto border-b border-amber-100 pb-2 animate-slide-in">
-        <div className="sticky top-0 z-10 flex justify-end bg-[#fffaf0] pb-1"><button type="button" onClick={() => setExpanded(false)} aria-label={isArabic ? "إغلاق سلة الطلب" : "Close order sheet"} className="rounded-full px-3 py-1 text-lg leading-none text-slate-600 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">×</button></div>
+        <div className="sticky top-0 z-10 flex justify-end bg-[#fffaf0] pb-1"><button type="button" onClick={() => setExpanded(false)} aria-label={isArabic ? "طي سلة الطلب" : "Collapse order details"} className="rounded-full px-3 py-1 text-lg leading-none text-slate-600 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">−</button></div>
         {items.map((item) => <div className="flex items-center gap-2 py-2 text-sm" key={item.id}>
           <Image src={item.imageUrl ?? (item.id === GIFT_CARD_ID ? GIFT_CARD_IMAGE : "/hero.png")} alt="" width={40} height={40} className="size-10 rounded-lg object-cover" />
           <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
@@ -58,6 +60,7 @@ export default function OrderDock() {
           {isArabic ? "أضف بطاقة هدية مكتوبة بخط اليد — 30 ج.م" : "Add a handwritten gift card — 30 EGP"}
         </label>
         {items.some((item) => item.id === GIFT_CARD_ID) && <label className="block text-xs font-medium text-slate-700">{isArabic ? "رسالتك للبطاقة" : "Your gift card message"}<textarea rows={2} value={items.find((item) => item.id === GIFT_CARD_ID)?.giftMessage ?? ""} onChange={(event) => save(items.map((item) => item.id === GIFT_CARD_ID ? { ...item, giftMessage: event.target.value } : item))} className="mt-1 w-full resize-y rounded-xl border border-amber-200 bg-white p-2 text-sm" placeholder={isArabic ? "اكتب رسالتك هنا..." : "Write your note or signature..."} /></label>}
+        <Link href="/cart" className="pointer-events-auto mt-3 inline-flex text-sm font-semibold text-amber-900 underline underline-offset-4">{isArabic ? "عرض السلة كاملة" : "View full cart"}</Link>
       </div>}
       <div className="flex items-center gap-3">
         <button className="min-w-0 flex-1 text-left" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>

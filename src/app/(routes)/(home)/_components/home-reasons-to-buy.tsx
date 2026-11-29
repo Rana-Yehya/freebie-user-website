@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function HomeReasonsToBuy() {
@@ -24,10 +25,10 @@ export default function HomeReasonsToBuy() {
       ];
 
   return (
-    <section className="bg-[#fffaf0] py-16 sm:py-20">
+    <section className="page-enter bg-[#fffaf0] py-12 sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div className="relative min-h-[310px] overflow-hidden rounded-[2rem] bg-[#f8c928] p-5 sm:min-h-[440px] sm:p-8">
-          <img src="/freebie-feeling.png" alt={isArabic ? "هدايا فريبي المميزة" : "A selection of joyful Freebie gifts"} className="absolute inset-0 size-full object-cover" />
+          <Image src="/freebie-feeling.png" alt={isArabic ? "هدايا فريبي المميزة" : "A selection of joyful Freebie gifts"} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
           <p className="absolute bottom-6 left-6 right-6 text-2xl font-bold text-white sm:text-3xl">{isArabic ? "فرحة صغيرة، ذكرى كبيرة" : "A little joy. A lovely memory."}</p>
         </div>

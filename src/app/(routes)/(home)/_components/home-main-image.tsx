@@ -16,13 +16,13 @@ export default function HomeMainImage() {
   }, []);
 
   return (
-    <section className="overflow-hidden bg-[#fffaf0]">
+    <section className="page-enter overflow-hidden bg-[#fffaf0]">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:px-10 lg:py-16">
         <div className="order-2 text-center lg:order-1 lg:text-left" dir={isArabic ? "rtl" : "ltr"}>
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-amber-800">
             {isArabic ? "هدايا صغيرة، فرح كبير" : "Little gifts, lasting joy"}
           </p>
-          <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+          <h1 className="text-3xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
             {isArabic ? "اجعل كل لحظة" : "Make every moment"}<br />
             <span className="text-amber-600">{isArabic ? "أجمل بقليل." : "a little brighter."}</span>
           </h1>

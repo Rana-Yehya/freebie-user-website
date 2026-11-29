@@ -37,13 +37,13 @@ export default function HomeProducts() {
   }, []);
 
   return (
-    <section className="border-t border-amber-100 bg-white py-16 sm:py-20" aria-labelledby="featured-gifts-title">
+    <section className="page-enter border-t border-amber-100 bg-white py-16 sm:py-20" aria-labelledby="featured-gifts-title">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <header className="mb-10 text-center sm:mb-12">
           <span className="mb-4 inline-block rounded-full bg-amber-100 px-4 py-1.5 text-sm font-semibold text-amber-900">
             {isArabic ? "اكتشفوا الجديد" : "A little something new"}
           </span>
-          <h2 id="featured-gifts-title" className="mb-3 text-3xl font-bold text-slate-900 sm:text-4xl">
+          <h2 id="featured-gifts-title" className="mb-3 text-2xl font-bold text-slate-900 sm:text-4xl">
             {isArabic ? "إبداع وإكسسوارات لطيفة" : "Creative fun & sweet accessories"}
           </h2>
           <p className="mx-auto max-w-2xl text-slate-600">

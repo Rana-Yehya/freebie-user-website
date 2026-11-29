@@ -21,7 +21,7 @@ export default async function ProductDetailsPage({
   if (!product) notFound();
 
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section className="page-enter bg-white py-12 sm:py-24">
       <ProductDetails product={product} />
     </section>
   );

@@ -15,11 +15,11 @@ export default function ProductFilter() {
   const products = findCatalogProducts({ name: search, categoryIds: category ? [category] : undefined, subcategoryIds: subcategory ? [subcategory] : undefined });
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <main className="page-enter mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-bold uppercase tracking-[.18em] text-amber-700">Freebie little finds</p>
-          <h1 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">Shop the collection</h1>
+          <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-4xl">Shop the collection</h1>
           <p className="mt-2 text-slate-600">Colorful activities and thoughtful accessories, all in one happy place.</p>
         </div>
         <label className="w-full sm:max-w-sm">

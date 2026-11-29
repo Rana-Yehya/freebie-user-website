@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import HeaderNavItem from "./header-nav-item";
+import { readClientCart } from "@/lib/client-cart";
 import OrderDock from "./order-dock";
 import SideMenu from "./side-menu";
 
@@ -14,7 +15,16 @@ export default function Header() {
   const [isDark, setIsDark] = useState(false);
   const [language, setLanguage] = useState("en");
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+  const [orderDockVisible, setOrderDockVisible] = useState(true);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const syncCartCount = () => setCartCount(readClientCart().reduce((count, item) => count + item.quantity, 0));
+    syncCartCount();
+    window.addEventListener("freebie-cart-change", syncCartCount);
+    return () => window.removeEventListener("freebie-cart-change", syncCartCount);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -78,14 +88,17 @@ export default function Header() {
                   <button type="button" role="menuitemradio" aria-checked={language === "ar"} onClick={() => changeLanguage("ar")} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-800 hover:bg-amber-50">العربية</button>
                 </div>}
               </div>
-              <Link href="/cart" aria-label={language === "ar" ? "سلة التسوق" : "Shopping cart"} className="rounded-full p-2 hover:bg-amber-100"><Image src="/cart.svg" alt="" width={20} height={20} /></Link>
+              <button type="button" onClick={() => setOrderDockVisible(true)} aria-label={language === "ar" ? `سلة التسوق، ${cartCount} منتجات` : `Shopping cart, ${cartCount} items`} className="relative rounded-full p-2 hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">
+                <Image src="/cart.svg" alt="" width={20} height={20} />
+                {cartCount > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold leading-none text-white">{cartCount > 99 ? "99+" : cartCount}</span>}
+              </button>
               <button type="button" aria-label="Open menu" title="Open menu" onClick={() => setMenuClicked(true)} className="rounded-full p-2 hover:bg-slate-100 lg:hidden"><Image src="/menu.svg" alt="" width={24} height={24} /></button>
             </div>
           </div>
         </div>
       </header>
       {menuClicked && <SideMenu language={language} onClick={() => setMenuClicked(false)} />}
-      {pathname !== "/cart" && <OrderDock />}
+      {pathname !== "/cart" && orderDockVisible && <OrderDock onClose={() => setOrderDockVisible(false)} />}
     </>
   );
 }
