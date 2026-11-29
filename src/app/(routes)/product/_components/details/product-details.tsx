@@ -3,19 +3,21 @@ import ProductDetailedDescription from "./product-detailed-description";
 import ProductImage from "./product-images";
 import ProductTitleAndDescription from "./product-title-and-description";
 import CustomButton from "@/components/ui/custom-button";
-import RatingDisplay from "@/components/ui/rating-display";
 import { ProductItem } from "../../../../../types/product";
 import { useState } from "react";
+import { addClientCartItem } from "@/lib/client-cart";
 import { ProductVariant } from "../../../../../types/product-variant";
-import { Info } from "../../../../../types/info";
 import SuccessAlert from "@/components/shared/alerts/success-alert";
 import ErrorAlert from "@/components/shared/alerts/error-alert";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import ProductOccasions from "./product-occasions";
 import ProductColors from "./product-colors";
 import ProductQuantity from "./product-quantity";
 import ProductDimensions from "./product-dimensions";
 import ProductCategoryAndSubcategory from "./product-category-and-subcategory";
+import ProductCard from "@/components/shared/card/product-card";
+import { catalogProducts } from "@/lib/catalog";
 
 interface ProductDetailsProps {
   product: ProductItem;
@@ -49,7 +51,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   const category = product.category;
 
   // Get subcategory (if product has subcategory)
-  const subcategory = product.category;
+  const subcategory = product.subcategory;
 
   // Get occasions
   const occasions = product.occasions || [];
@@ -59,14 +61,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     (item) => item.color,
   );
 
-  // Calculate rating from reviews
-  const rating = product.avgRating || 0;
-  const reviewCount = product.reviewsCount || 0;
-  const redirectToLogin = () => {
-    const currentPath = window.location.pathname;
-
-    router.push(`/login?redirect=${encodeURIComponent(currentPath)}`);
-  };
+  const relatedProducts = catalogProducts.filter((item) => item.id !== product.id && item.category?.id === product.category?.id).slice(0, 3);
   const handleQuantityChange = (type: "increase" | "decrease") => {
     if (type === "increase") {
       setQuantity((prev) => prev + 1);
@@ -74,48 +69,23 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
       setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
     }
   };
-  const handleAddToCart = async (isAddToCart: boolean) => {
+  const handleAddToCart = async () => {
     setLoadingCart(true);
     setError(null);
     setSuccess(null);
-
     try {
-      const response = await fetch("/api/product", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          productVariantId: selectedVariant?.id,
-          quantity: quantity,
-        }),
+      const id = selectedVariant?.id ?? product.id ?? productName;
+      addClientCartItem({
+        id,
+        name: productName,
+        price: (product.price ?? 0) + (selectedVariant?.additionalPrice ?? 0),
+        quantity,
+        imageUrl: product.mainImage?.secureUrl,
       });
-      const data: Info = await response.json();
-
-      if (!data.isSuccess) {
-        if (response.status === 401) {
-          redirectToLogin();
-        }
-        throw new Error(
-          data.message || "Something went wrong. Please try again.",
-        );
-      } else {
-        setSuccess(data.message ?? "We'll get back to you within 24 hours.");
-        setError(null);
-        if (isAddToCart == false) {
-          setTimeout(() => {
-            router.push("/cart");
-          }, 3000);
-        }
-      }
-
-      // Success
-
-      // Optionally redirect after delay
-      // setTimeout(() => {
-      //   router.push("/");
-      // }, 3000);
-    } catch (err: any) {
-      setError(err.message || "Failed to send message. Please try again.");
-      setSuccess(null);
+      setQuantity(1);
+      setSuccess("Added to your basket. Your order is saved in this browser.");
+    } catch {
+      setError("Could not save this item. Please try again.");
     } finally {
       setLoadingCart(false);
     }
@@ -158,13 +128,6 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                   <ProductTitleAndDescription title={productName} />
                 </span>
               </h1>
-
-              {/* Rating */}
-              <RatingDisplay
-                rating={rating}
-                reviewCount={reviewCount}
-                showReviews={reviewCount > 0}
-              />
 
               {/* Description */}
               <p
@@ -218,12 +181,12 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl font-bold text-primary">
-                    ${product.price}
+                    {product.price} EGP
                   </span>
                   {product.actualPrice && (
                     <>
                       <span className="text-sm line-through text-slate-400">
-                        ${product.actualPrice}
+                        {product.actualPrice} EGP
                       </span>
                       <span className="text-xs font-semibold text-white bg-red-500 px-2 py-0.5 rounded-full">
                         {discountPercentage}% OFF
@@ -253,19 +216,35 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 className="w-full h-14 rounded-full border-2 border-slate-300 text-black font-semibold hover:border-primary hover:bg-primary/5 hover:text-primary transition-all duration-300 flex items-center justify-center gap-2"
                 title="Add to Cart"
                 disabled={loadingCart}
-                onClick={() => handleAddToCart(true)}
+                onClick={handleAddToCart}
               />
 
               <CustomButton
-                onClick={() => handleAddToCart(false)}
+                onClick={() => {
+                  const total = ((product.price ?? 0) + (selectedVariant?.additionalPrice ?? 0)) * quantity;
+                  const message = `Hello, I would like to order: ${productName} × ${quantity} — ${total} EGP`;
+                  window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+                }}
                 data-motion="button"
                 className="w-full h-14 bg-primary font-semibold hover:bg-honey hover:text-white transition-all duration-300"
-                title={`Buy Now — $${((product.price ?? 0) * quantity).toFixed(2)}`}
+                title={`Buy Now — ${((product.price ?? 0) * quantity).toFixed(0)} EGP`}
               />
             </div>
           </div>
         </div>
       </div>
+      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="related-products-title">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[.16em] text-amber-700">More to love</p>
+            <h2 id="related-products-title" className="mt-1 text-2xl font-bold text-slate-900">Related to this product</h2>
+          </div>
+          {product.category?.id && <Link href={`/product/search?categoryId=${product.category.id}`} className="font-semibold text-amber-800 underline-offset-4 hover:underline">Explore collection</Link>}
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {(relatedProducts.length ? relatedProducts : catalogProducts.filter((item) => item.id !== product.id).slice(0, 3)).map((item) => <ProductCard key={item.id} product={item} />)}
+        </div>
+      </section>
     </>
   );
 }

@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Marhey } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/shared/header/header";
 import Footer from "@/components/shared/footer/footer";
 import ErrorBoundary from "./custom-error-boundary";
-import checkAuth from "./check-auth";
 
 const marhey = Marhey({
   subsets: ["arabic", "latin"],
@@ -13,18 +12,22 @@ const marhey = Marhey({
 export const metadata: Metadata = {
   title: {
     template: "%s | Freebie Gifts",
-    default: "Home | Freebie Gifts",
+    default: "Freebie Gifts | Little surprises, lots of joy",
   },
-  description: "Freebie Gifts",
+  description: "Thoughtful gifts, playful coloring books, and lovely accessories to make every occasion sweeter.",
 };
 
-export default async function RootLayout({
+export const viewport: Viewport = {
+  themeColor: "#fffaf0",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const isAuthenticated = await checkAuth();
-
   return (
     <html
       suppressHydrationWarning
@@ -32,7 +35,7 @@ export default async function RootLayout({
       className={`${marhey.className} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        <Header isAuthenticated={isAuthenticated} />
+        <Header />
         <ErrorBoundary title="Error">{children}</ErrorBoundary>
         <Footer />
       </body>

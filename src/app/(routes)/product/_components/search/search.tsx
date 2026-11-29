@@ -1,330 +1,40 @@
 "use client";
-import ProductCard from "@/components/shared/card/product-card";
-import CustomButton from "@/components/ui/custom-button";
-import { useEffect, useState, useRef } from "react";
-import { CategoryItem, SubcategoryItem } from "../../../../../types/category";
-import { OccasionItem } from "../../../../../types/occasion";
-import { ProductItem } from "../../../../../types/product";
-import FilterContent from "./filter-content";
-import SearchBar from "./search-bar";
-import searchProducts from "./search-products";
-import searchQuery from "./search-query";
+
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
+import ProductCard from "@/components/shared/card/product-card";
+import { catalogCategories, findCatalogProducts } from "@/lib/catalog";
 
 export default function ProductFilter() {
   const searchParams = useSearchParams();
-
-  // Get query parameters
-  const tag = searchParams.get("tag") || undefined;
-  const categoryId = searchParams.get("categoryId") || undefined;
-  const subcategoryId = searchParams.get("subcategoryId") || undefined;
-  const occasionId = searchParams.get("occasionId") || undefined;
-
-  const [selectedMinPrice, setSelectedMinPrice] = useState(0);
-  const [selectedMaxPrice, setSelectedMaxPrice] = useState(750);
-  const [selectedCategories, setSelectedCategories] = useState<CategoryItem[]>(
-    [],
-  );
-  const [selectedSubcategories, setSelectedSubcategories] = useState<
-    SubcategoryItem[]
-  >([]);
-  const [selectedOccasions, setSelectedOccasions] = useState<OccasionItem[]>(
-    [],
-  );
-  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
-  const [selectedColors, setSelectedColors] = useState<string[]>([]);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [searchQueryString, setSearchQueryString] = useState(tag || "");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
-  const [products, setProducts] = useState<ProductItem[]>([]);
-  const [isInitialized, setIsInitialized] = useState(false);
-
-  const [filterData, setFilterData] = useState<{
-    categories: CategoryItem[];
-    occasions: OccasionItem[];
-    colors: string[];
-    minPrice: number;
-    maxPrice: number;
-  }>({
-    categories: [],
-    occasions: [],
-    colors: [],
-    minPrice: 0,
-    maxPrice: 750,
-  });
-
-  // Fetch filter data only once
-  useEffect(() => {
-    const fetchFilterData = async () => {
-      try {
-        const response = await searchQuery();
-        setFilterData({
-          categories: response?.categories ?? [],
-          occasions: response?.occasions ?? [],
-          colors: response?.colors ?? [],
-          minPrice: response?.minPrice ?? 0,
-          maxPrice: response?.maxPrice ?? 0,
-        });
-        setSelectedMaxPrice(response?.maxPrice ?? 0);
-        // Match category
-        if (categoryId) {
-          const matchedCategory = response?.categories.find(
-            (cat: CategoryItem) => cat.id === categoryId,
-          );
-          console.log("response?.categories", response?.categories);
-          console.log("matchedCategory", matchedCategory);
-          if (matchedCategory) {
-            setSelectedCategories([matchedCategory]);
-          }
-        }
-
-        // Match subcategory
-        if (subcategoryId) {
-          for (const category of response?.categories ?? []) {
-            if (category.subcategories) {
-              const matchedSubcategory = category.subcategories.find(
-                (sub: SubcategoryItem) => sub.id === subcategoryId,
-              );
-              console.log("subcategoryId", subcategoryId);
-              console.log("matchedSubcategory", matchedSubcategory);
-              if (matchedSubcategory) {
-                setSelectedSubcategories([matchedSubcategory]);
-                break;
-              }
-            }
-          }
-        }
-
-        // Match occasion
-        if (occasionId) {
-          const matchedOccasion = response?.occasions.find(
-            (occ: OccasionItem) => occ.id === occasionId,
-          );
-
-          if (matchedOccasion != undefined) {
-            setSelectedOccasions([matchedOccasion]);
-          }
-        }
-        setIsInitialized(true);
-        // if (!isInitialized) return;
-      } catch (e) {
-        console.error("Error fetching filter data:", e);
-      }
-    };
-    fetchFilterData();
-  }, []);
-
-  // Perform search when initialized or when dependencies change
-  // ✅ Correct way - depend on the actual state
-  useEffect(() => {
-    if (isInitialized) {
-      handleSearch();
-    }
-  }, [isInitialized]); // Depend on the boolean value itself
-
-  const handleSearch = async () => {
-    setLoading(true);
-    setError(null);
-    setSuccess(null);
-    setProducts([]);
-
-    try {
-      console.log("Search query: ", searchQueryString);
-      console.log(
-        "Search query: ",
-        searchQueryString != undefined || searchQueryString != "",
-      );
-      const response = await searchProducts({
-        name:
-          searchQueryString != undefined || searchQueryString != ""
-            ? searchQueryString.trim()
-            : undefined,
-        occasionIds: selectedOccasions.map((item) => item.id ?? ""),
-        priceSmall: selectedMinPrice,
-        priceHigh: selectedMaxPrice,
-        colors: selectedColors.map((item) => item ?? ""),
-        categoryIds: selectedCategories.map((item) => item.id ?? ""),
-        subcategoryIds: selectedSubcategories.map((item) => item.id ?? ""),
-      });
-
-      if (!response?.isSuccess) {
-        throw new Error(
-          response?.message || "Something went wrong. Please try again.",
-        );
-      } else {
-        setProducts(response?.data ?? []);
-        setSuccess(response.message ?? "Products loaded successfully.");
-        setError(null);
-      }
-    } catch (err: any) {
-      setError(err.message || "Failed to load products. Please try again.");
-      setSuccess(null);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const clearAll = () => {
-    setSelectedMinPrice(0);
-    setSelectedMaxPrice(filterData.maxPrice || 750);
-    setSelectedCategories([]);
-    setSelectedSubcategories([]);
-    setSelectedOccasions([]);
-    setSelectedSizes([]);
-    setSelectedColors([]);
-    setSearchQueryString("");
-  };
-
-  const totalFilters =
-    selectedCategories.length +
-    selectedSubcategories.length +
-    selectedOccasions.length +
-    selectedSizes.length +
-    selectedColors.length;
+  const initialSubcategory = searchParams.get("subcategoryId") ?? "";
+  const [search, setSearch] = useState(searchParams.get("name") ?? "");
+  const [category, setCategory] = useState(searchParams.get("categoryId") ?? catalogCategories.find((item) => item.subcategories?.some((sub) => sub.id === initialSubcategory))?.id ?? "");
+  const [subcategory, setSubcategory] = useState(initialSubcategory);
+  const activeCategory = catalogCategories.find((item) => item.id === category);
+  const products = findCatalogProducts({ name: search, categoryIds: category ? [category] : undefined, subcategoryIds: subcategory ? [subcategory] : undefined });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      {/* HEADER SECTION */}
-      <div className="flex flex-col sm:flex-row items-center gap-6 mb-6 w-full flex-nowrap">
-        <div className="flex-[2] min-w-0 w-full sm:w-auto text-left">
-          <h1 className="text-2xl font-bold text-slate-900 whitespace-nowrap">
-            Products
-          </h1>
-          {loading && (
-            <span className="text-sm text-slate-400 ml-2">Loading...</span>
-          )}
+    <main className="page-enter mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[.18em] text-amber-700">Freebie little finds</p>
+          <h1 className="mt-2 text-2xl font-bold text-slate-900 sm:text-4xl">Shop the collection</h1>
+          <p className="mt-2 text-slate-600">Colorful activities and thoughtful accessories, all in one happy place.</p>
         </div>
-
-        <div className="flex flex-[7] min-w-0 items-center gap-8 w-full justify-between items-center">
-          <SearchBar
-            onChange={(value) => {
-              setSearchQueryString(value);
-            }}
-            className="hidden lg:block ml-6"
-          />
-
-          <div className="flex items-center gap-2 shrink-0 ml-auto flex-nowrap">
-            <CustomButton
-              onClick={() => setIsDrawerOpen(true)}
-              className="lg:hidden flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-gray-50 hover:border-slate-300 transition-all whitespace-nowrap"
-              title="Filter"
-            />
-          </div>
-        </div>
+        <label className="w-full sm:max-w-sm">
+          <span className="sr-only">Search products</span>
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search coloring books, accessories…" className="w-full rounded-full border border-amber-200 bg-white px-5 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-200" />
+        </label>
       </div>
-
-      {/* BODY CONTENT */}
-      <div className="flex gap-6">
-        {/* Desktop Sidebar */}
-        <aside className="hidden lg:block flex-[2] shrink-0 bg-white rounded-xl border border-slate-200 p-4 h-fit">
-          <FilterContent
-            clearAll={clearAll}
-            applyChanges={handleSearch}
-            selectedCategories={selectedCategories}
-            selectedSubcategories={selectedSubcategories}
-            setSelectedSubcategories={setSelectedSubcategories}
-            setSelectedCategories={setSelectedCategories}
-            setSelectedOccasions={setSelectedOccasions}
-            minPrice={selectedMinPrice}
-            maxPrice={selectedMaxPrice}
-            selectedOccasions={selectedOccasions}
-            setMinPrice={setSelectedMinPrice}
-            setMaxPrice={setSelectedMaxPrice}
-            colors={filterData.colors}
-            categories={filterData.categories}
-            occasions={filterData.occasions}
-            minPriceLimit={filterData.minPrice}
-            maxPriceLimit={filterData.maxPrice}
-          />
-        </aside>
-
-        {/* Main Product Grid */}
-        <div className="flex-[7] min-w-0">
-          {/* Loading State */}
-          {loading ? (
-            <div className="flex justify-center items-center py-12">
-              <div className="flex flex-col items-center gap-4">
-                <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-                <p className="text-slate-500">Loading products...</p>
-              </div>
-            </div>
-          ) : products.length === 0 && !loading ? (
-            <div className="text-center py-12">
-              <div className="text-4xl mb-4">🔍</div>
-              <h3 className="text-lg font-semibold text-slate-800 mb-2">
-                No products found
-              </h3>
-              <p className="text-slate-500">
-                Try adjusting your filters or search terms.
-              </p>
-              <button
-                onClick={clearAll}
-                className="mt-4 text-primary hover:underline font-medium"
-              >
-                Clear all filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          )}
-        </div>
+      <div className="mb-7 flex flex-wrap gap-2" aria-label="Filter by category">
+        <button type="button" onClick={() => { setCategory(""); setSubcategory(""); }} aria-pressed={!category} className={`rounded-full px-4 py-2 text-sm font-semibold ${!category ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-amber-50"}`}>All products</button>
+        {catalogCategories.map((item) => <button key={item.id} type="button" onClick={() => { setCategory(item.id ?? ""); setSubcategory(""); }} aria-pressed={category === item.id && !subcategory} className={`rounded-full px-4 py-2 text-sm font-semibold ${category === item.id && !subcategory ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-amber-50"}`}>{item.name?.defaultName}</button>)}
       </div>
-
-      {/* Mobile Drawer */}
-      {isDrawerOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={() => setIsDrawerOpen(false)}
-          />
-          <div className="absolute right-0 top-0 h-full w-[300px] bg-white shadow-2xl overflow-y-auto">
-            <div className="p-5">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-semibold text-slate-900">
-                  Filters
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => setIsDrawerOpen(false)}
-                  className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-                >
-                  <img src="/close.svg" alt="Close" />
-                </button>
-              </div>
-
-              <SearchBar
-                onChange={(value) => setSearchQueryString(value)}
-                className="mb-8"
-              />
-              <FilterContent
-                applyChanges={handleSearch}
-                clearAll={clearAll}
-                selectedCategories={selectedCategories}
-                selectedSubcategories={selectedSubcategories}
-                setSelectedSubcategories={setSelectedSubcategories}
-                setSelectedCategories={setSelectedCategories}
-                setSelectedOccasions={setSelectedOccasions}
-                minPrice={selectedMinPrice}
-                maxPrice={selectedMaxPrice}
-                selectedOccasions={selectedOccasions}
-                setMinPrice={setSelectedMinPrice}
-                setMaxPrice={setSelectedMaxPrice}
-                colors={filterData.colors}
-                categories={filterData.categories}
-                occasions={filterData.occasions}
-                minPriceLimit={filterData.minPrice}
-                maxPriceLimit={filterData.maxPrice}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      {!!activeCategory?.subcategories?.length && <div className="mb-7 flex flex-wrap gap-2" aria-label="Filter by subsection">
+        {activeCategory.subcategories.map((item) => <button key={item.id} type="button" onClick={() => setSubcategory(subcategory === item.id ? "" : item.id ?? "")} aria-pressed={subcategory === item.id} className={`rounded-full px-4 py-2 text-sm font-semibold ${subcategory === item.id ? "bg-amber-400 text-slate-900" : "border border-amber-200 bg-white text-slate-700 hover:bg-amber-50"}`}>{item.name?.defaultName}</button>)}
+      </div>}
+      {products.length ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="rounded-3xl border border-amber-100 bg-white px-6 py-14 text-center"><h2 className="text-xl font-bold text-slate-900">No products found</h2><p className="mt-2 text-slate-600">Try a different search or choose another category.</p><button type="button" onClick={() => { setSearch(""); setCategory(""); setSubcategory(""); }} className="mt-5 rounded-full bg-amber-300 px-5 py-2.5 font-semibold text-slate-900">Clear filters</button></div>}
+    </main>
   );
 }

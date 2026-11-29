@@ -1,11 +1,19 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #060709;
-  --primary: #f9d619;
+  color-scheme: light;
+  --background: #fffaf0;
+  --foreground: #24221b;
+  --primary: #f8c928;
   --secondary: #e5172c;
-  --honey: #f5a80a;
+  --honey: #eeb51b;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #1f1c15;
+  --foreground: #fff8e8;
 }
 
 @theme inline {
@@ -17,17 +25,17 @@
   --font-marhey: var(--font-marhey);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #060709;
-    --foreground: #ededed;
-  }
-}
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Marhey;
 }
+
+.bg-white { background-color: #fffdf7; }
+.bg-gray-50 { background-color: #fffaf0; }
+.text-primary { color: #b98000; }
+.bg-primary { background-color: #f8c928; }
+
 
 div::-webkit-scrollbar {
   display: none;
@@ -88,4 +96,34 @@ div::-webkit-scrollbar {
 }
 .animate-slide-in {
   animation: slideIn 0.3s ease-out;
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-enter {
+  animation: pageEnter 0.45s ease-out both;
+}
+
+.card-enter {
+  animation: pageEnter 0.45s ease-out both;
+}
+
+.card-enter:nth-child(2) { animation-delay: 70ms; }
+.card-enter:nth-child(3) { animation-delay: 140ms; }
+.card-enter:nth-child(4) { animation-delay: 210ms; }
+
+@keyframes dockIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-dock-in {
+  animation: dockIn 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .card-enter, .animate-dock-in, .animate-slide-in { animation: none; }
 }

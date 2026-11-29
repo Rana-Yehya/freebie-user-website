@@ -1,13 +1,9 @@
 import { Metadata } from "next";
-import ShoppingCart from "./_components/shopping-cart";
+import CookieCartPage from "./_components/cookie-cart-page";
 export const metadata: Metadata = {
   title: "Cart",
 };
 
 export default function Cart() {
-  return (
-    <section className="py-20 sm:py-24 bg-gray-50">
-      <ShoppingCart />
-    </section>
-  );
+  return <CookieCartPage />;
 }

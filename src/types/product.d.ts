@@ -25,6 +25,7 @@ export interface ProductItem {
     status?: string
     tags?: string
     category?: Category
+    subcategory?: SubcategoryItem
     occasions?: Occasion[]
     avgRating?: number
     reviewsCount?: number

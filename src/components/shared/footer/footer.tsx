@@ -1,268 +1,44 @@
 "use client";
+
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import CustomButton from "@/components/ui/custom-button";
+import { useEffect, useState } from "react";
 import { FooterSocialMediaIcon } from "./social-media-icon";
 
 export default function Footer() {
-  const router = useRouter();
+  const [isArabic, setIsArabic] = useState(false);
+  useEffect(() => {
+    const syncLanguage = () => setIsArabic(document.cookie.includes("freebie_language=ar"));
+    const frame = requestAnimationFrame(syncLanguage);
+    window.addEventListener("freebie-cart-change", syncLanguage);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("freebie-cart-change", syncLanguage);
+    };
+  }, []);
+
+  const groups = isArabic
+    ? [{ title: "اكتشف", links: [["الرئيسية", "/"], ["الأقسام", "/category"], ["المنتجات", "/product/search"]] }, { title: "معلومات", links: [["من نحن", "/about-us"], ["الأسئلة الشائعة", "/faq"], ["تواصل معنا", "/contact-us"]] }, { title: "السياسات", links: [["الخصوصية", "/privacy-policy"], ["الشروط", "/terms-of-service"]] }]
+    : [{ title: "Discover", links: [["Home", "/"], ["Categories", "/category"], ["Products", "/product/search"]] }, { title: "About Freebie", links: [["About us", "/about-us"], ["FAQ", "/faq"], ["Contact", "/contact-us"]] }, { title: "Policies", links: [["Privacy", "/privacy-policy"], ["Terms", "/terms-of-service"]] }];
 
   return (
-    <footer
-      id="_footer_cta_links_v6_001"
-      className="bg-white dark:bg-neutral-950"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 py-16 border-b border-slate-200 dark:border-neutral-800">
-          <div
-            data-motion="cta"
-            style={{
-              opacity: 1,
-              transform: "translateY(0px)",
-              filter: "blur(0px)",
-            }}
-          >
-            <h2 className="text-slate-900 dark:text-white text-3xl lg:text-4xl font-bold leading-tight mb-6">
-              <span data-animate="heading" style={{ opacity: 1 }}>
-                <span
-                  className="motion-word"
-                  style={{
-                    display: "inline-block",
-                    opacity: 1,
-                    transform: "translateY(0px)",
-                    filter: "blur(0px)",
-                  }}
-                >
-                  Freebie
-                </span>
-              </span>
-            </h2>
-            <p
-              data-motion="text"
-              className="text-slate-600 dark:text-neutral-400 text-lg mb-8 max-w-md"
-              style={{
-                opacity: 1,
-                transform: "translateY(0px)",
-                filter: "blur(0px)",
-              }}
-            >
-              <span data-animate="text" style={{ opacity: 1 }}>
-                <span
-                  className="motion-word"
-                  style={{
-                    display: "inline-block",
-                    opacity: 1,
-                    transform: "translateY(0px)",
-                    filter: "blur(0px)",
-                  }}
-                >
-                  With you, in every occasion. Delivering joy and sweetness
-                  through curated gifts since 2026.
-                </span>
-              </span>
-            </p>
-
-            <div
-              data-motion="buttons"
-              className="flex flex-wrap gap-4 mb-10"
-              style={{
-                opacity: 1,
-                transform: "translateY(0px)",
-                filter: "blur(0px)",
-              }}
-            >
-              <CustomButton
-                onClick={() => {
-                  router.push("/contact-us");
-                }}
-                title="Get in Touch"
-                className="w-fit bg-primary hover:border-neutral-200 hover:bg-[#f5a80a] hover:text-white"
-              />
-              {/* <CustomButton
-                            href="/about"
-                            title="Get in Touch"
-                            className="bg-transparent text-background lg:flex text-sm font-medium transition-all text-neutral-600 hover:text-[#fbb72c] relative after:absolute after:bottom-0 after:-translate-x-1/2 hover:after:w-full after:left-1/2 after:w-0 after:h-0.5 after:bg-[#fbb72c] hover:after:w-full after:transition-all px-3 py-2 hidden lg:flex px-3 py-2 text-sm font-medium transition hover:text-primary text-white inline-flex items-center gap-2 hover:gap-3 transition-all duration-300"
-                          /> */}
-            </div>
-
-            <FooterSocialMediaIcon />
-          </div>
-
-          <div className="grid sm:grid-cols-3 gap-8">
-            <div
-              data-motion="column"
-              style={{
-                opacity: 1,
-                transform: "translateY(0px)",
-                filter: "blur(0px)",
-              }}
-            >
-              <h4 className="text-slate-900 dark:text-white font-semibold mb-5">
-                Studio
-              </h4>
-              <ul className="space-y-3">
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Our Work
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Careers
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Press Kit
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div
-              data-motion="column"
-              style={{
-                opacity: 1,
-                transform: "translateY(0px)",
-                filter: "blur(0px)",
-              }}
-            >
-              <h4 className="text-slate-900 dark:text-white font-semibold mb-5">
-                Services
-              </h4>
-              <ul className="space-y-3">
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Brand Design
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Web Development
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Motion Graphics
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Photography
-                  </Link>
-                </li>
-              </ul>
-            </div>
-            <div
-              data-motion="column"
-              style={{
-                opacity: 1,
-                transform: "translateY(0px)",
-                filter: "blur(0px)",
-              }}
-            >
-              <h4 className="text-slate-900 dark:text-white font-semibold mb-5">
-                Resources
-              </h4>
-              <ul className="space-y-3">
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Case Studies
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Free Assets
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#"
-                    className="text-slate-600 dark:text-neutral-400 hover:text-honey transition-colors"
-                  >
-                    Newsletter
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
+    <footer className="border-t border-neutral-800 bg-neutral-950 text-white">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6 lg:flex-row lg:items-start lg:gap-16 lg:px-8">
+        <div className="max-w-md shrink-0 lg:w-1/3">
+          <Link href="/" className="text-2xl font-bold text-white">Freebie<span className="text-amber-400">.</span></Link>
+          <p className="mt-3 text-sm leading-6 text-neutral-400">{isArabic ? "معكم في كل مناسبة، نصنع لحظات مليئة بالفرح والهدايا اللطيفة." : "With you for every occasion, bringing joy through thoughtful little gifts."}</p>
+          <div className="mt-5"><FooterSocialMediaIcon /></div>
         </div>
-
-        <div
-          data-motion="bottom"
-          className="py-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-center"
-          style={{
-            opacity: 1,
-            transform: "translateY(0px)",
-            filter: "blur(0px)",
-          }}
-        >
-          <p className="text-slate-500 text-sm">
-            © 2026 Pixel Studio. All rights reserved.
-          </p>
-          {/*  <div className="flex items-center gap-6">
-           <Link
-              href="#"
-              className="text-slate-500 hover:text-honey text-sm transition-colors"
-            >
-              Terms
-            </Link>
-            <Link
-              href="#"
-              className="text-slate-500 hover:text-honey text-sm transition-colors"
-            >
-              Privacy
-            </Link>
-            <Link
-              href="#"
-              className="text-slate-500 hover:text-honey text-sm transition-colors"
-            >
-              Cookies
-            </Link>
-          </div> */}
-        </div>
+        <nav aria-label={isArabic ? "روابط الموقع" : "Site links"} className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-3">
+          {groups.map((group) => <section key={group.title}>
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-amber-300">{group.title}</h2>
+            <ul className="flex flex-col gap-3 text-sm font-medium text-neutral-300">
+              {group.links.map(([label, href]) => <li key={href}><Link href={href} className="transition hover:text-amber-300">{label}</Link></li>)}
+            </ul>
+          </section>)}
+        </nav>
+      </div>
+      <div className="border-t border-neutral-800 px-4 py-5 text-center text-xs text-neutral-500">
+        © {new Date().getFullYear()} Freebie Gifts. {isArabic ? "جميع الحقوق محفوظة." : "All rights reserved."}
       </div>
     </footer>
   );
