@@ -11,5 +11,5 @@ export default function HomeSubtitle() {
     return () => window.removeEventListener("freebie-cart-change", syncLanguage);
   }, []);
 
-  return <p data-animate="text" className="text-lg text-white">{isArabic ? "انشروا الفرح في كل مناسبة" : "Spread joy in every occasion"}</p>;
+  return <p data-animate="text" className="text-base text-slate-600 sm:text-lg">{isArabic ? "انشروا الفرح في كل مناسبة" : "Thoughtful gifts and delightful little finds for every occasion."}</p>;
 }
