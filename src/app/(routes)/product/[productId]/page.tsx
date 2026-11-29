@@ -1,40 +1,28 @@
-import axios from "axios";
-import {
-  Products,
-  ProductItem,
-  SingleProduct,
-} from "../../../../types/product";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { catalogProducts } from "@/lib/catalog";
 import ProductDetails from "../_components/details/product-details";
-import { Metadata } from "next";
-import NotFound from "../../not-found";
+
 export const metadata: Metadata = {
   title: "Product Details",
 };
+
+export function generateStaticParams() {
+  return catalogProducts.map((product) => ({ productId: product.id ?? "" }));
+}
+
 export default async function ProductDetailsPage({
   params,
 }: {
   params: Promise<{ productId: string }>;
 }) {
-  const productId = (await params).productId;
-  try {
-    const response = await axios.get<SingleProduct>(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/v1/product/${productId}`,
-      {
-        timeout: 10000,
-      },
-    );
-    // console.log(response.data);
-    const productItem: ProductItem | undefined = response.data.data;
+  const { productId } = await params;
+  const product = catalogProducts.find((item) => item.id === productId);
+  if (!product) notFound();
 
-    return (
-      productItem && (
-        <section className="py-20 sm:py-24 bg-white">
-          <ProductDetails product={productItem} />
-        </section>
-      )
-    );
-  } catch (error) {
-    // console.error("Failed to fetch FAQs:", error);
-    return <NotFound />;
-  }
+  return (
+    <section className="bg-white py-20 sm:py-24">
+      <ProductDetails product={product} />
+    </section>
+  );
 }

@@ -6,6 +6,7 @@ import CustomButton from "@/components/ui/custom-button";
 import RatingDisplay from "@/components/ui/rating-display";
 import { ProductItem } from "../../../../../types/product";
 import { useState } from "react";
+import { addClientCartItem } from "@/lib/client-cart";
 import { ProductVariant } from "../../../../../types/product-variant";
 import SuccessAlert from "@/components/shared/alerts/success-alert";
 import ErrorAlert from "@/components/shared/alerts/error-alert";
@@ -18,18 +19,6 @@ import ProductCategoryAndSubcategory from "./product-category-and-subcategory";
 
 interface ProductDetailsProps {
   product: ProductItem;
-}
-
-type SavedOrderItem = { id: string; name: string; price: number; quantity: number };
-
-function readSavedOrder(): SavedOrderItem[] {
-  const value = document.cookie.split("; ").find((entry) => entry.startsWith("freebie_order="))?.split("=").slice(1).join("=");
-  if (!value) return [];
-  try { return JSON.parse(decodeURIComponent(value)) as SavedOrderItem[]; } catch { return []; }
-}
-
-function writeSavedOrder(items: SavedOrderItem[]) {
-  document.cookie = `freebie_order=${encodeURIComponent(JSON.stringify(items))}; path=/; max-age=2592000; samesite=lax`;
 }
 
 export default function ProductDetails({ product }: ProductDetailsProps) {
@@ -85,15 +74,14 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     setError(null);
     setSuccess(null);
     try {
-      const current = readSavedOrder();
       const id = selectedVariant?.id ?? product.id ?? productName;
-      const existing = current.find((item) => item.id === id);
-      const updated = existing
-        ? current.map((item) => item.id === id ? { ...item, quantity: item.quantity + quantity } : item)
-        : [...current, { id, name: productName, price: product.price ?? 0, quantity }];
-      writeSavedOrder(updated);
-      window.dispatchEvent(new Event("freebie-cart-change"));
-      setSuccess("Added to your order. Review it in the basket at the bottom of the page.");
+      addClientCartItem({
+        id,
+        name: productName,
+        price: (product.price ?? 0) + (selectedVariant?.additionalPrice ?? 0),
+        quantity,
+      });
+      setSuccess("Added to your basket. Your order is saved in this browser.");
     } catch {
       setError("Could not save this item. Please try again.");
     } finally {
@@ -198,12 +186,12 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl font-bold text-primary">
-                    ${product.price}
+                    {product.price} EGP
                   </span>
                   {product.actualPrice && (
                     <>
                       <span className="text-sm line-through text-slate-400">
-                        ${product.actualPrice}
+                        {product.actualPrice} EGP
                       </span>
                       <span className="text-xs font-semibold text-white bg-red-500 px-2 py-0.5 rounded-full">
                         {discountPercentage}% OFF
@@ -240,7 +228,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 onClick={handleAddToCart}
                 data-motion="button"
                 className="w-full h-14 bg-primary font-semibold hover:bg-honey hover:text-white transition-all duration-300"
-                title={`Buy Now — $${((product.price ?? 0) * quantity).toFixed(2)}`}
+                title={`Buy Now — ${((product.price ?? 0) * quantity).toFixed(0)} EGP`}
               />
             </div>
           </div>

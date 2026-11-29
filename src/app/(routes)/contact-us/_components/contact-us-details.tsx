@@ -1,6 +1,6 @@
 "use client";
 import { ContactUsSocialMediaIcon } from "@/components/shared/footer/social-media-icon";
-import CustomButton from "@/components/ui/custom-button";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function ContactUsDetails() {
@@ -15,11 +15,11 @@ export default function ContactUsDetails() {
         <div>
           <div className="mb-12">
             <h2 className="text-3xl font-bold text-slate-900 mb-6 md:text-4xl">
-              Let's Talk
+              Let&apos;s Talk
             </h2>
             <p className="text-base leading-relaxed text-slate-600 max-w-2xl mx-auto">
               Have some big idea or brand to develop and need help? Then reach
-              out we'd love to hear about your project and provide help.
+              out we&apos;d love to hear about your project and provide help.
             </p>
           </div>
           <div className="space-y-8">
@@ -28,8 +28,11 @@ export default function ContactUsDetails() {
               <ul className="mt-4">
                 <li className="flex items-center">
                   <div className="flex items-center justify-center bg-slate-200 w-10 h-10 p-2 rounded-full shrink-0">
-                    <img
+                    <Image
                       src="/envelope.svg"
+                      alt=""
+                      width={24}
+                      height={24}
                       style={{
                         filter:
                           "invert(49%) sepia(2%) saturate(4517%) hue-rotate(177deg) brightness(91%) contrast(98%)",
@@ -39,9 +42,7 @@ export default function ContactUsDetails() {
                   <div className="ml-4">
                     <small className="block text-xs text-slate-500">Mail</small>
                     <Link
-                      href="https://mail.google.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="mailto:info@example.com"
                       className="text-sm font-semibold text-honey hover:text-honey-500 transition-colors"
                     >
                       info@example.com
@@ -61,75 +62,13 @@ export default function ContactUsDetails() {
             </div>
           </div>
         </div>
-        {/* Right Column - Form */}
-        <form className="space-y-4">
-          <div>
-            <label
-              htmlFor="name"
-              className="mb-2 text-slate-900 font-medium text-sm inline-block"
-            >
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="John doe"
-              className="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary transition-all"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="email"
-              className="mb-2 text-slate-900 font-medium text-sm inline-block"
-            >
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="john@readymadeui.com"
-              className="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary transition-all"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="phone"
-              className="mb-2 text-slate-900 font-medium text-sm inline-block"
-            >
-              Phone number
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder="+1 800-259-854"
-              className="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary transition-all"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="message"
-              className="mb-2 text-slate-900 font-medium text-sm inline-block"
-            >
-              Message
-            </label>
-            <textarea
-              placeholder="Write message"
-              rows={4}
-              id="message"
-              name="message"
-              className="px-3 py-2.5 text-sm text-slate-900 w-full rounded-md bg-white outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-primary transition-all resize-none"
-            ></textarea>
-          </div>
-
-          <CustomButton
-            onClick={() => {}}
-            title="Send Message"
-            className="w-full md:w-fit bg-primary hover:bg-honey hover:text-white transition-all"
-          />
-        </form>
+        {/* Right Column - Direct contact */}
+        <aside className="rounded-3xl border border-amber-100 bg-white p-7 shadow-sm sm:p-9">
+          <h3 className="text-xl font-bold text-slate-900">Reach us directly</h3>
+          <p className="mt-2 leading-7 text-slate-600">This storefront is a frontend-only preview, so messages are sent through your own email or WhatsApp app rather than stored on a server.</p>
+          <a href="mailto:info@example.com" className="mt-5 inline-flex rounded-full border border-amber-300 px-5 py-3 font-semibold text-slate-900 hover:bg-amber-50">Email Freebie</a>
+          <a href="https://wa.me/?text=Hello%20Freebie" target="_blank" rel="noreferrer" className="ml-3 mt-5 inline-flex rounded-full bg-amber-300 px-5 py-3 font-semibold text-slate-900 hover:bg-amber-400">WhatsApp</a>
+        </aside>
       </div>
     </div>
   );

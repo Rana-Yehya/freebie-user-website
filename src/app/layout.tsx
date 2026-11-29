@@ -4,7 +4,6 @@ import "./globals.css";
 import Header from "@/components/shared/header/header";
 import Footer from "@/components/shared/footer/footer";
 import ErrorBoundary from "./custom-error-boundary";
-import checkAuth from "./check-auth";
 
 const marhey = Marhey({
   subsets: ["arabic", "latin"],
@@ -24,13 +23,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const isAuthenticated = await checkAuth();
-
   return (
     <html
       suppressHydrationWarning
@@ -38,7 +35,7 @@ export default async function RootLayout({
       className={`${marhey.className} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        <Header isAuthenticated={isAuthenticated} />
+        <Header />
         <ErrorBoundary title="Error">{children}</ErrorBoundary>
         <Footer />
       </body>
