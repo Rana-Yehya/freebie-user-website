@@ -14,7 +14,8 @@ export const metadata: Metadata = {
     template: "%s | Freebie Gifts",
     default: "Freebie Gifts | Little surprises, lots of joy",
   },
-  description: "Thoughtful gifts, playful coloring books, and lovely accessories to make every occasion sweeter.",
+  description:
+    "Thoughtful gifts, playful coloring books, and lovely accessories to make every occasion sweeter.",
 };
 
 export const viewport: Viewport = {
@@ -34,7 +35,7 @@ export default function RootLayout({
       data-darkreader-proxy-injected="true"
       className={`${marhey.className} h-full antialiased`}
     >
-      <body suppressHydrationWarning className="min-h-full flex flex-col">
+      <body suppressHydrationWarning className="min-h-full flex flex-col mt-12">
         <Header />
         <ErrorBoundary title="Error">{children}</ErrorBoundary>
         <Footer />
