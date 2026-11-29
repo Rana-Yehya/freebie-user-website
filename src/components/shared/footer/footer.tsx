@@ -16,25 +16,28 @@ export default function Footer() {
     };
   }, []);
 
-  const links = isArabic
-    ? [["الرئيسية", "/"], ["الأقسام", "/category"], ["المنتجات", "/product/search"], ["من نحن", "/about-us"], ["الأسئلة الشائعة", "/faq"], ["الخصوصية", "/privacy-policy"], ["الشروط", "/terms-of-service"], ["تواصل معنا", "/contact-us"]]
-    : [["Home", "/"], ["Categories", "/category"], ["Products", "/product/search"], ["About us", "/about-us"], ["FAQ", "/faq"], ["Privacy", "/privacy-policy"], ["Terms", "/terms-of-service"], ["Contact", "/contact-us"]];
+  const groups = isArabic
+    ? [{ title: "اكتشف", links: [["الرئيسية", "/"], ["الأقسام", "/category"], ["المنتجات", "/product/search"]] }, { title: "معلومات", links: [["من نحن", "/about-us"], ["الأسئلة الشائعة", "/faq"], ["تواصل معنا", "/contact-us"]] }, { title: "السياسات", links: [["الخصوصية", "/privacy-policy"], ["الشروط", "/terms-of-service"]] }]
+    : [{ title: "Discover", links: [["Home", "/"], ["Categories", "/category"], ["Products", "/product/search"]] }, { title: "About Freebie", links: [["About us", "/about-us"], ["FAQ", "/faq"], ["Contact", "/contact-us"]] }, { title: "Policies", links: [["Privacy", "/privacy-policy"], ["Terms", "/terms-of-service"]] }];
 
   return (
-    <footer className="border-t border-amber-100 bg-[#fffdf7] dark:bg-neutral-950">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+    <footer className="border-t border-neutral-800 bg-neutral-950 text-white">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6 lg:px-8">
         <div className="max-w-md">
-          <Link href="/" className="text-2xl font-bold text-slate-900 dark:text-white">Freebie<span className="text-amber-500">.</span></Link>
-          <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-neutral-400">{isArabic ? "معكم في كل مناسبة، نصنع لحظات مليئة بالفرح والهدايا اللطيفة." : "With you for every occasion, bringing joy through thoughtful little gifts."}</p>
+          <Link href="/" className="text-2xl font-bold text-white">Freebie<span className="text-amber-400">.</span></Link>
+          <p className="mt-3 text-sm leading-6 text-neutral-400">{isArabic ? "معكم في كل مناسبة، نصنع لحظات مليئة بالفرح والهدايا اللطيفة." : "With you for every occasion, bringing joy through thoughtful little gifts."}</p>
           <div className="mt-5"><FooterSocialMediaIcon /></div>
         </div>
-        <nav aria-label={isArabic ? "روابط الموقع" : "Site links"}>
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-700 dark:text-neutral-300">
-            {links.map(([label, href]) => <li key={href}><Link href={href} className="transition hover:text-amber-700">{label}</Link></li>)}
-          </ul>
+        <nav aria-label={isArabic ? "روابط الموقع" : "Site links"} className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          {groups.map((group) => <section key={group.title}>
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-amber-300">{group.title}</h2>
+            <ul className="flex flex-col gap-3 text-sm font-medium text-neutral-300">
+              {group.links.map(([label, href]) => <li key={href}><Link href={href} className="transition hover:text-amber-300">{label}</Link></li>)}
+            </ul>
+          </section>)}
         </nav>
       </div>
-      <div className="border-t border-amber-100 px-4 py-5 text-center text-xs text-slate-500 dark:border-neutral-800 dark:text-neutral-500">
+      <div className="border-t border-neutral-800 px-4 py-5 text-center text-xs text-neutral-500">
         © {new Date().getFullYear()} Freebie Gifts. {isArabic ? "جميع الحقوق محفوظة." : "All rights reserved."}
       </div>
     </footer>

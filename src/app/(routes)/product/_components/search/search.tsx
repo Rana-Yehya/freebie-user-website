@@ -1,15 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/shared/card/product-card";
 import { catalogCategories, findCatalogProducts } from "@/lib/catalog";
 
 export default function ProductFilter() {
   const searchParams = useSearchParams();
+  const initialSubcategory = searchParams.get("subcategoryId") ?? "";
   const [search, setSearch] = useState(searchParams.get("name") ?? "");
-  const [category, setCategory] = useState(searchParams.get("categoryId") ?? "");
-  const products = useMemo(() => findCatalogProducts({ name: search, categoryIds: category ? [category] : undefined }), [search, category]);
+  const [category, setCategory] = useState(searchParams.get("categoryId") ?? catalogCategories.find((item) => item.subcategories?.some((sub) => sub.id === initialSubcategory))?.id ?? "");
+  const [subcategory, setSubcategory] = useState(initialSubcategory);
+  const activeCategory = catalogCategories.find((item) => item.id === category);
+  const products = findCatalogProducts({ name: search, categoryIds: category ? [category] : undefined, subcategoryIds: subcategory ? [subcategory] : undefined });
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -25,10 +28,13 @@ export default function ProductFilter() {
         </label>
       </div>
       <div className="mb-7 flex flex-wrap gap-2" aria-label="Filter by category">
-        <button type="button" onClick={() => setCategory("")} aria-pressed={!category} className={`rounded-full px-4 py-2 text-sm font-semibold ${!category ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-amber-50"}`}>All products</button>
-        {catalogCategories.map((item) => <button key={item.id} type="button" onClick={() => setCategory(item.id ?? "")} aria-pressed={category === item.id} className={`rounded-full px-4 py-2 text-sm font-semibold ${category === item.id ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-amber-50"}`}>{item.name?.defaultName}</button>)}
+        <button type="button" onClick={() => { setCategory(""); setSubcategory(""); }} aria-pressed={!category} className={`rounded-full px-4 py-2 text-sm font-semibold ${!category ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-amber-50"}`}>All products</button>
+        {catalogCategories.map((item) => <button key={item.id} type="button" onClick={() => { setCategory(item.id ?? ""); setSubcategory(""); }} aria-pressed={category === item.id && !subcategory} className={`rounded-full px-4 py-2 text-sm font-semibold ${category === item.id && !subcategory ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700 hover:bg-amber-50"}`}>{item.name?.defaultName}</button>)}
       </div>
-      {products.length ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="rounded-3xl border border-amber-100 bg-white px-6 py-14 text-center"><h2 className="text-xl font-bold text-slate-900">No products found</h2><p className="mt-2 text-slate-600">Try a different search or choose another category.</p><button type="button" onClick={() => { setSearch(""); setCategory(""); }} className="mt-5 rounded-full bg-amber-300 px-5 py-2.5 font-semibold text-slate-900">Clear filters</button></div>}
+      {!!activeCategory?.subcategories?.length && <div className="mb-7 flex flex-wrap gap-2" aria-label="Filter by subsection">
+        {activeCategory.subcategories.map((item) => <button key={item.id} type="button" onClick={() => setSubcategory(subcategory === item.id ? "" : item.id ?? "")} aria-pressed={subcategory === item.id} className={`rounded-full px-4 py-2 text-sm font-semibold ${subcategory === item.id ? "bg-amber-400 text-slate-900" : "border border-amber-200 bg-white text-slate-700 hover:bg-amber-50"}`}>{item.name?.defaultName}</button>)}
+      </div>}
+      {products.length ? <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div> : <div className="rounded-3xl border border-amber-100 bg-white px-6 py-14 text-center"><h2 className="text-xl font-bold text-slate-900">No products found</h2><p className="mt-2 text-slate-600">Try a different search or choose another category.</p><button type="button" onClick={() => { setSearch(""); setCategory(""); setSubcategory(""); }} className="mt-5 rounded-full bg-amber-300 px-5 py-2.5 font-semibold text-slate-900">Clear filters</button></div>}
     </main>
   );
 }

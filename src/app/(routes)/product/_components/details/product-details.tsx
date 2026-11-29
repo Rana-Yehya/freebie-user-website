@@ -3,7 +3,6 @@ import ProductDetailedDescription from "./product-detailed-description";
 import ProductImage from "./product-images";
 import ProductTitleAndDescription from "./product-title-and-description";
 import CustomButton from "@/components/ui/custom-button";
-import RatingDisplay from "@/components/ui/rating-display";
 import { ProductItem } from "../../../../../types/product";
 import { useState } from "react";
 import { addClientCartItem } from "@/lib/client-cart";
@@ -11,11 +10,14 @@ import { ProductVariant } from "../../../../../types/product-variant";
 import SuccessAlert from "@/components/shared/alerts/success-alert";
 import ErrorAlert from "@/components/shared/alerts/error-alert";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import ProductOccasions from "./product-occasions";
 import ProductColors from "./product-colors";
 import ProductQuantity from "./product-quantity";
 import ProductDimensions from "./product-dimensions";
 import ProductCategoryAndSubcategory from "./product-category-and-subcategory";
+import ProductCard from "@/components/shared/card/product-card";
+import { catalogProducts } from "@/lib/catalog";
 
 interface ProductDetailsProps {
   product: ProductItem;
@@ -49,7 +51,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   const category = product.category;
 
   // Get subcategory (if product has subcategory)
-  const subcategory = product.category;
+  const subcategory = product.subcategory;
 
   // Get occasions
   const occasions = product.occasions || [];
@@ -59,9 +61,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     (item) => item.color,
   );
 
-  // Calculate rating from reviews
-  const rating = product.avgRating || 0;
-  const reviewCount = product.reviewsCount || 0;
+  const relatedProducts = catalogProducts.filter((item) => item.id !== product.id && item.category?.id === product.category?.id).slice(0, 3);
   const handleQuantityChange = (type: "increase" | "decrease") => {
     if (type === "increase") {
       setQuantity((prev) => prev + 1);
@@ -80,7 +80,9 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         name: productName,
         price: (product.price ?? 0) + (selectedVariant?.additionalPrice ?? 0),
         quantity,
+        imageUrl: product.mainImage?.secureUrl,
       });
+      setQuantity(1);
       setSuccess("Added to your basket. Your order is saved in this browser.");
     } catch {
       setError("Could not save this item. Please try again.");
@@ -126,13 +128,6 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                   <ProductTitleAndDescription title={productName} />
                 </span>
               </h1>
-
-              {/* Rating */}
-              <RatingDisplay
-                rating={rating}
-                reviewCount={reviewCount}
-                showReviews={reviewCount > 0}
-              />
 
               {/* Description */}
               <p
@@ -225,7 +220,11 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               />
 
               <CustomButton
-                onClick={handleAddToCart}
+                onClick={() => {
+                  const total = ((product.price ?? 0) + (selectedVariant?.additionalPrice ?? 0)) * quantity;
+                  const message = `Hello, I would like to order: ${productName} × ${quantity} — ${total} EGP`;
+                  window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+                }}
                 data-motion="button"
                 className="w-full h-14 bg-primary font-semibold hover:bg-honey hover:text-white transition-all duration-300"
                 title={`Buy Now — ${((product.price ?? 0) * quantity).toFixed(0)} EGP`}
@@ -234,6 +233,18 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
           </div>
         </div>
       </div>
+      <section className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="related-products-title">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[.16em] text-amber-700">More to love</p>
+            <h2 id="related-products-title" className="mt-1 text-2xl font-bold text-slate-900">Related to this product</h2>
+          </div>
+          {product.category?.id && <Link href={`/product/search?categoryId=${product.category.id}`} className="font-semibold text-amber-800 underline-offset-4 hover:underline">Explore collection</Link>}
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {(relatedProducts.length ? relatedProducts : catalogProducts.filter((item) => item.id !== product.id).slice(0, 3)).map((item) => <ProductCard key={item.id} product={item} />)}
+        </div>
+      </section>
     </>
   );
 }

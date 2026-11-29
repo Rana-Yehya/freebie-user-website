@@ -3,6 +3,8 @@ export type ClientCartItem = {
   name: string;
   price: number;
   quantity: number;
+  imageUrl?: string;
+  giftMessage?: string;
 };
 
 const COOKIE_NAME = "freebie_order";

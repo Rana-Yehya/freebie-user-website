@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 
-type OrderItem = { id: string; name: string; price: number; quantity: number };
+type OrderItem = { id: string; name: string; price: number; quantity: number; imageUrl?: string; giftMessage?: string };
+const GIFT_CARD_ID = "freebie-gift-card";
+const GIFT_CARD_IMAGE = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-HKo8fLQy9IHPDRlNgJKW97vZxTBbHs.png";
 const COOKIE_NAME = "freebie_order";
 
 function writeItems(items: OrderItem[]) {
@@ -36,18 +39,24 @@ export default function OrderDock() {
   };
 
   if (!count) return null;
-  const message = `${isArabic ? "مرحباً، أود طلب:" : "Hello, I would like to order:"}\n${items.map((item) => `${item.name} × ${item.quantity} — ${item.price * item.quantity} EGP`).join("\n")}\n${isArabic ? "الإجمالي" : "Total"}: ${total} EGP`;
+  const message = `${isArabic ? "مرحباً، أود طلب:" : "Hello, I would like to order:"}\n${items.map((item) => `${item.name} × ${item.quantity} — ${item.price * item.quantity} EGP${item.giftMessage ? `\n${isArabic ? "رسالة البطاقة" : "Gift note"}: ${item.giftMessage}` : ""}`).join("\n")}\n${isArabic ? "الإجمالي" : "Total"}: ${total} EGP`;
 
   return (
     <aside className="fixed bottom-4 left-1/2 z-40 w-[min(94vw,620px)] -translate-x-1/2 rounded-3xl border border-amber-200 bg-[#fffaf0] p-3 shadow-[0_16px_50px_rgba(97,71,18,.2)]" aria-label={isArabic ? "سلة الطلب" : "Order basket"}>
-      {expanded && <div className="mb-3 max-h-52 overflow-y-auto border-b border-amber-100 pb-2">
+      {expanded && <div className="mb-3 max-h-64 overflow-y-auto border-b border-amber-100 pb-2">
         {items.map((item) => <div className="flex items-center gap-2 py-2 text-sm" key={item.id}>
+          <Image src={item.imageUrl ?? (item.id === GIFT_CARD_ID ? GIFT_CARD_IMAGE : "/hero.png")} alt="" width={40} height={40} className="size-10 rounded-lg object-cover" />
           <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
           <button aria-label={isArabic ? "تقليل الكمية" : "Decrease quantity"} onClick={() => save(items.map((entry) => entry.id === item.id ? { ...entry, quantity: Math.max(1, entry.quantity - 1) } : entry))} className="rounded-full bg-amber-100 px-2">−</button>
           <span>{item.quantity}</span>
           <button aria-label={isArabic ? "زيادة الكمية" : "Increase quantity"} onClick={() => save(items.map((entry) => entry.id === item.id ? { ...entry, quantity: entry.quantity + 1 } : entry))} className="rounded-full bg-amber-100 px-2">+</button>
           <button aria-label={isArabic ? "حذف المنتج" : "Remove item"} onClick={() => save(items.filter((entry) => entry.id !== item.id))} className="rounded-full px-2 text-rose-600">×</button>
         </div>)}
+        <label className="flex cursor-pointer items-center gap-2 py-2 text-sm font-semibold text-slate-800">
+          <input type="checkbox" checked={items.some((item) => item.id === GIFT_CARD_ID)} onChange={(event) => save(event.target.checked ? [...items, { id: GIFT_CARD_ID, name: "Freebie Handwritten Gift Card", price: 30, quantity: 1, imageUrl: GIFT_CARD_IMAGE, giftMessage: "" }] : items.filter((item) => item.id !== GIFT_CARD_ID))} className="size-4 accent-amber-500" />
+          {isArabic ? "أضف بطاقة هدية مكتوبة بخط اليد — 30 ج.م" : "Add a handwritten gift card — 30 EGP"}
+        </label>
+        {items.some((item) => item.id === GIFT_CARD_ID) && <label className="block text-xs font-medium text-slate-700">{isArabic ? "رسالتك للبطاقة" : "Your gift card message"}<textarea rows={2} value={items.find((item) => item.id === GIFT_CARD_ID)?.giftMessage ?? ""} onChange={(event) => save(items.map((item) => item.id === GIFT_CARD_ID ? { ...item, giftMessage: event.target.value } : item))} className="mt-1 w-full resize-y rounded-xl border border-amber-200 bg-white p-2 text-sm" placeholder={isArabic ? "اكتب رسالتك هنا..." : "Write your note or signature..."} /></label>}
       </div>}
       <div className="flex items-center gap-3">
         <button className="min-w-0 flex-1 text-left" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>

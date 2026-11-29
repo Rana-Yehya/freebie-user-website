@@ -8,12 +8,14 @@ import type { ProductItem } from "../../../types/product";
 
 export default function ProductCard({ product }: { product: ProductItem }) {
   const [added, setAdded] = useState(false);
+  const [quantity, setQuantity] = useState(1);
   const productName = product.name?.defaultName ?? "Little surprise";
   const price = product.price ?? 0;
   const imageUrl = product.mainImage?.secureUrl ?? "/hero.png";
 
   const addToCart = () => {
-    addClientCartItem({ id: product.id ?? productName, name: productName, price, quantity: 1 });
+    addClientCartItem({ id: product.id ?? productName, name: productName, price, quantity, imageUrl });
+    setQuantity(1);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 2200);
   };
@@ -28,8 +30,13 @@ export default function ProductCard({ product }: { product: ProductItem }) {
         <p className="text-xs font-bold uppercase tracking-[.12em] text-amber-700">{product.category?.name?.defaultName}</p>
         <Link href={`/product/${product.id}`} className="mt-2 text-lg font-bold text-slate-900 hover:text-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600">{productName}</Link>
         <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-slate-600">{product.description?.defaultName}</p>
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-amber-100 pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-amber-100 pt-4">
           <span className="font-bold text-slate-900">{price} EGP</span>
+          <div className="flex items-center rounded-full border border-amber-200" aria-label={`Quantity for ${productName}`}>
+            <button type="button" onClick={() => setQuantity((current) => Math.max(1, current - 1))} aria-label={`Decrease ${productName} quantity`} className="size-9 rounded-full font-bold hover:bg-amber-50">−</button>
+            <span className="min-w-7 text-center text-sm font-semibold" aria-live="polite">{quantity}</span>
+            <button type="button" onClick={() => setQuantity((current) => current + 1)} aria-label={`Increase ${productName} quantity`} className="size-9 rounded-full font-bold hover:bg-amber-50">+</button>
+          </div>
           <button type="button" onClick={addToCart} aria-live="polite" className="rounded-full bg-amber-300 px-4 py-2.5 text-sm font-bold text-slate-900 transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2">{added ? "Added" : "Add to cart"}</button>
         </div>
       </div>
