@@ -30,7 +30,7 @@ export default function HomeMainImage() {
             <HomeSubtitle />
           </div>
           <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-            <Link href="/category" className="inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-7 font-bold text-slate-950 transition hover:bg-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2">
+            <Link href="/product/search" className="inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-7 font-bold text-slate-950 transition hover:bg-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2">
               {isArabic ? "تسوقوا المجموعة" : "Shop the collection"}
             </Link>
             <Link href="/about-us" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white/70 px-7 font-semibold text-slate-800 transition hover:border-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2">

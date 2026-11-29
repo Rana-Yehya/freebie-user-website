@@ -59,7 +59,7 @@ export default function CookieCartPage() {
             <button onClick={() => save(items.filter((entry) => entry.id !== item.id))} className="rounded-full px-3 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50">{isArabic ? "حذف" : "Remove"}</button>
           </li>)}
         </ul>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-amber-100 pt-6"><p className="text-lg font-bold text-slate-900">{isArabic ? "الإجمالي" : "Total"}: {total} EGP</p><a href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className="rounded-full bg-[#f8c928] px-7 py-3 font-bold text-slate-900 hover:bg-[#eeb51b]">{isArabic ? "جاهز للطلب؟" : "Ready to order?"}</a></div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-amber-100 pt-6"><div><p className="text-lg font-bold text-slate-900">{isArabic ? "الإجمالي" : "Total"}: {total} EGP</p><p className="mt-1 text-sm text-slate-500">{isArabic ? "تُضاف رسوم التوصيل لاحقاً." : "Delivery fees will be added later."}</p></div><a href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className="rounded-full bg-[#f8c928] px-7 py-3 font-bold text-slate-900 hover:bg-[#eeb51b]">{isArabic ? "جاهز للطلب؟" : "Ready to order?"}</a></div>
       </>}
     </div>
   </section>;

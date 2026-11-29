@@ -43,7 +43,8 @@ export default function OrderDock() {
 
   return (
     <aside className="fixed bottom-4 left-1/2 z-40 w-[min(94vw,620px)] -translate-x-1/2 rounded-3xl border border-amber-200 bg-[#fffaf0] p-3 shadow-[0_16px_50px_rgba(97,71,18,.2)]" aria-label={isArabic ? "سلة الطلب" : "Order basket"}>
-      {expanded && <div className="mb-3 max-h-64 overflow-y-auto border-b border-amber-100 pb-2">
+      {expanded && <div className="mb-3 max-h-64 overflow-y-auto border-b border-amber-100 pb-2 animate-slide-in">
+        <div className="sticky top-0 z-10 flex justify-end bg-[#fffaf0] pb-1"><button type="button" onClick={() => setExpanded(false)} aria-label={isArabic ? "إغلاق سلة الطلب" : "Close order sheet"} className="rounded-full px-3 py-1 text-lg leading-none text-slate-600 transition hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">×</button></div>
         {items.map((item) => <div className="flex items-center gap-2 py-2 text-sm" key={item.id}>
           <Image src={item.imageUrl ?? (item.id === GIFT_CARD_ID ? GIFT_CARD_IMAGE : "/hero.png")} alt="" width={40} height={40} className="size-10 rounded-lg object-cover" />
           <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
@@ -61,7 +62,8 @@ export default function OrderDock() {
       <div className="flex items-center gap-3">
         <button className="min-w-0 flex-1 text-left" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
           <span className="block text-sm font-bold text-slate-900">{isArabic ? `${count} منتجات · ${total} ج.م` : `${count} ${count === 1 ? "item" : "items"} · ${total} EGP`}</span>
-          <span className="text-xs text-slate-600">{isArabic ? "عرض وتعديل طلبك" : "Review or edit your order"}</span>
+          <span className="block text-xs text-slate-600">{isArabic ? "عرض وتعديل طلبك" : "Review or edit your order"}</span>
+          <span className="block text-[11px] text-slate-500">{isArabic ? "تُضاف رسوم التوصيل لاحقاً" : "Delivery fees added later"}</span>
         </button>
         <a href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-full bg-[#f8c928] px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-[#eeb51b]">{isArabic ? "جاهز للطلب؟" : "Ready to order?"}</a>
       </div>

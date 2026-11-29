@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 const featuredItems = [
   {
     image: "/coloring-books.png",
+    categoryId: "coloring-books",
     title: "Coloring books",
     arabicTitle: "كتب التلوين",
     description: "A screen-free little escape filled with cheerful pages, creative prompts and room for every color.",
@@ -16,6 +17,7 @@ const featuredItems = [
   },
   {
     image: "/girls-accessories.png",
+    categoryId: "accessories",
     title: "Girls’ accessories",
     arabicTitle: "إكسسوارات للفتيات",
     description: "Sweet finishing touches—from soft scrunchies to playful clips—for everyday outfits and special days.",
@@ -51,19 +53,19 @@ export default function HomeProducts() {
 
         <div className="grid gap-6 md:grid-cols-2">
           {featuredItems.map((item) => (
-            <article key={item.image} className="group overflow-hidden rounded-[1.75rem] border border-amber-100 bg-[#fffaf0] shadow-sm transition hover:-translate-y-1 hover:shadow-lg" dir={isArabic ? "rtl" : "ltr"}>
+            <Link key={item.image} href={`/product/search?categoryId=${item.categoryId}`} className="group block overflow-hidden rounded-[1.75rem] border border-amber-100 bg-[#fffaf0] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 focus-visible:ring-offset-2 motion-reduce:transition-none" dir={isArabic ? "rtl" : "ltr"}>
               <div className="relative aspect-[16/10] overflow-hidden bg-amber-50">
-                <Image src={item.image} alt={isArabic ? item.arabicTitle : item.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+                <Image src={item.image} alt={isArabic ? item.arabicTitle : item.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />
                 <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-slate-800 shadow-sm">{isArabic ? item.arabicLabel : item.label}</span>
               </div>
               <div className="p-6 sm:p-7">
                 <h3 className="text-xl font-bold text-slate-900">{isArabic ? item.arabicTitle : item.title}</h3>
                 <p className="mt-2 max-w-xl leading-7 text-slate-600">{isArabic ? item.arabicDescription : item.description}</p>
-                <Link href="/category" className="mt-5 inline-flex font-semibold text-amber-800 underline decoration-amber-300 underline-offset-4 transition hover:text-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">
+                <span className="mt-5 inline-flex font-semibold text-amber-800 underline decoration-amber-300 underline-offset-4 transition group-hover:text-amber-950">
                   {isArabic ? "استكشفوا المجموعة" : "Explore the collection"}
-                </Link>
+                </span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

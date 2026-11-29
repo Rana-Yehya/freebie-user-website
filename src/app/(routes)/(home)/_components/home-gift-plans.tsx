@@ -17,8 +17,8 @@ export default function HomeGiftPlans() {
         <article className="rounded-[2rem] border border-amber-200 bg-white p-8 shadow-sm sm:p-10">
           <span className="rounded-full bg-amber-100 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-900">{isArabic ? "لمسة حب إضافية" : "A little extra love"}</span>
           <h2 id="gift-plans-title" className="mt-6 text-3xl font-bold text-slate-900 sm:text-4xl">{isArabic ? "اجعل كل هدية شخصية ومميزة" : "Make every gift feel personal"}</h2>
-          <p className="mt-4 leading-7 text-slate-600">{isArabic ? "بطاقات الهدايا قابلة للتعديل، ويمكنك إضافة رسالة شخصية وتوقيع بخط اليد لتجعل اللحظة خاصة بك." : "Our gift cards are editable, so you can add a personal message and a signature-style handwritten note to make the moment yours."}</p>
-          <Link href="/product/search" className="mt-7 inline-flex rounded-full bg-[#f8c928] px-6 py-3 font-bold text-slate-900 transition hover:bg-[#eeb51b]">{isArabic ? "اختر هدية مميزة" : "Find a thoughtful gift"}</Link>
+          <p className="mt-4 whitespace-pre-line leading-7 text-slate-600">{isArabic ? "ملاحظة صغيرة منك، نخبئها بالداخل. بطاقة صغيرة، وحب كبير. يمكن أن يحتوي كل صندوق من Freebie على بطاقة خاصة جاهزة لكلماتك. تُفتح ككتاب صغير، وتُربط بشريط ساتان رقيق ليبقى كل شيء آمناً. زي قطرات العسل... هديتك هنا عشان نضيف حلاوة ليومك. بطاقتك قابلة للتخصيص برسالة أو توقيع بخط اليد لتصبح تذكاراً مميزاً. أضف بطاقة هدية مكتوبة بخط اليد مقابل 30 ج.م." : "A little note from you, tucked inside.\nA little card. A lot of love.\nEvery Freebie box can hold a special card, ready for your own words. It opens like a little book, with a dainty satin tie to keep it snug and safe.\nزي قطرات العسل... هديتك هنا عشان نضيف حلاوة ليومك\nYour gift card is editable and can include a handwritten message or signature, making it a keepsake of its own. Add a handwritten gift card for 30 EGP."}</p>
+          <Link href="/product/search" className="mt-7 inline-flex rounded-full bg-[#f8c928] px-6 py-3 font-bold text-slate-900 transition hover:bg-[#eeb51b]">{isArabic ? "تسوّق الهدايا" : "Shop gifts"}</Link>
         </article>
         <article className="relative overflow-hidden rounded-[2rem] bg-[#f8c928] p-8 sm:p-10">
           <div className="absolute -right-12 -top-14 size-56 rounded-full border-[28px] border-white/25" aria-hidden="true" />
@@ -28,7 +28,7 @@ export default function HomeGiftPlans() {
           <div className="mt-8 flex flex-wrap gap-3">
             {(isArabic ? ["كتب تلوين", "إكسسوارات للفتيات", "هدايا شخصية"] : ["Coloring books", "Girls’ accessories", "Personalized gifts"]).map((item) => <span key={item} className="rounded-full border border-amber-950/15 bg-white/70 px-4 py-2 text-sm font-semibold text-slate-900">{item}</span>)}
           </div>
-          <Link href="/category" className="mt-8 inline-flex rounded-full border-2 border-slate-900 px-6 py-3 font-bold text-slate-900 transition hover:bg-slate-900 hover:text-white">{isArabic ? "اكتشف الأقسام" : "Explore categories"}</Link>
+          <Link href="/product/search" className="mt-8 inline-flex rounded-full border-2 border-slate-900 px-6 py-3 font-bold text-slate-900 transition hover:bg-slate-900 hover:text-white">{isArabic ? "اكتشف الأقسام" : "Explore categories"}</Link>
         </article>
       </div>
     </section>

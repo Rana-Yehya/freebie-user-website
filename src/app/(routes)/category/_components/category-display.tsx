@@ -16,13 +16,13 @@ export default function CategoryDisplay() {
         {catalogCategories.map((category) => {
           const categoryProducts = catalogProducts.filter((product) => product.category?.id === category.id);
           return (
-            <article key={category.id} className="overflow-hidden rounded-[2rem] border border-amber-100 bg-white shadow-sm">
+            <article key={category.id} className="overflow-hidden rounded-[2rem] border border-amber-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none">
               <Link href={`/product/search?categoryId=${category.id}`} className="group relative block aspect-[16/9] overflow-hidden bg-amber-50">
                 <Image src={category.image?.secureUrl ?? "/hero.png"} alt={category.name?.defaultName ?? "Product collection"} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition duration-500 group-hover:scale-105" />
               </Link>
               <div className="p-6 sm:p-7">
                 <h2 className="text-2xl font-bold text-slate-900">{category.name?.defaultName}</h2>
-                <p className="mt-2 leading-7 text-slate-600">{{ "coloring-books": "Coloring sets and stories for curious little minds.", accessories: "A charming edit of necklaces, sets, rings, bracelets, and earrings.", photos: "Turn favorite moments into memory books and photo magnets.", "gift-cards": "Add a handwritten message to make every gift more personal." }[category.id ?? ""]}</p>
+                <p className="mt-2 leading-7 text-slate-600">{{ "coloring-books": "Coloring sets and stories for curious little minds.", accessories: "A charming edit of necklaces, sets, rings, bracelets, and earrings.", photos: "Turn favorite moments into memory books and photo magnets." }[category.id ?? ""]}</p>
                 <p className="mt-3 text-sm font-medium text-slate-500">{categoryProducts.length} {categoryProducts.length === 1 ? "item" : "items"}</p>
                 {!!category.subcategories?.length && <nav aria-label={`${category.name?.defaultName} subsections`} className="mt-4 flex flex-wrap gap-2">{category.subcategories.map((subcategory) => <Link key={subcategory.id} href={`/product/search?categoryId=${category.id}&subcategoryId=${subcategory.id}`} className="rounded-full border border-amber-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">{subcategory.name?.defaultName}</Link>)}</nav>}
                 <Link href={`/product/search?categoryId=${category.id}`} className="mt-5 inline-flex rounded-full bg-amber-300 px-5 py-3 font-bold text-slate-900 transition hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700">Explore collection</Link>

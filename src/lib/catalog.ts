@@ -34,12 +34,6 @@ export const catalogCategories: CategoryItem[] = [
       { id: "photo-magnets", name: { defaultName: "Photo magnets", arName: "مغناطيس الصور" }, image: { secureUrl: "/about.png" } },
     ],
   },
-  {
-    id: "gift-cards",
-    name: { defaultName: "Gift cards", arName: "بطاقات الهدايا" },
-    image: { secureUrl: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-HKo8fLQy9IHPDRlNgJKW97vZxTBbHs.png" },
-    subcategories: [],
-  },
 ];
 
 export const catalogOccasions: OccasionItem[] = [
@@ -110,18 +104,6 @@ export const catalogProducts: ProductItem[] = [
     subcategory: catalogCategories[1].subcategories?.[1],
     occasions: [catalogOccasions[0]],
     productVariant: [{ id: "bow-clip-colorful", color: "F2C75C", additionalInfo: "Colorful set" }],
-  },
-  {
-    id: "freebie-gift-card",
-    name: { defaultName: "Freebie Handwritten Gift Card", arName: "بطاقة هدية مكتوبة بخط اليد من فريبي" },
-    description: { defaultName: "A little note from you, tucked inside. A little card. A lot of love. Every Freebie box can hold a special card, ready for your own words. It opens like a little book, with a dainty satin tie to keep it snug and safe. زي قطرات العسل... هديتك هنا عشان نضيف حلاوة ليومك. Your gift card is editable and can include a handwritten message or signature, making it a keepsake of its own. Add a handwritten gift card for 30 EGP." },
-    detailedDescription: { defaultName: "Every Freebie box can hold a special card, ready for your own words. It opens like a little book, with a dainty satin tie to keep it snug and safe. زي قطرات العسل... هديتك هنا عشان نضيف حلاوة ليومك. Your gift card is editable and can include a handwritten message or signature, making it a keepsake of its own. Add a handwritten gift card for 30 EGP." },
-    mainImage: { secureUrl: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-HKo8fLQy9IHPDRlNgJKW97vZxTBbHs.png" },
-    images: [{ secureUrl: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-HKo8fLQy9IHPDRlNgJKW97vZxTBbHs.png" }],
-    price: 30,
-    tags: "gift",
-    category: catalogCategories[3],
-    occasions: [catalogOccasions[0], catalogOccasions[1]],
   },
 ];
 

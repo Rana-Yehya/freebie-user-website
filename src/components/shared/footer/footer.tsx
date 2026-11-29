@@ -22,13 +22,13 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-neutral-800 bg-neutral-950 text-white">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6 lg:px-8">
-        <div className="max-w-md">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6 lg:flex-row lg:items-start lg:gap-16 lg:px-8">
+        <div className="max-w-md shrink-0 lg:w-1/3">
           <Link href="/" className="text-2xl font-bold text-white">Freebie<span className="text-amber-400">.</span></Link>
           <p className="mt-3 text-sm leading-6 text-neutral-400">{isArabic ? "معكم في كل مناسبة، نصنع لحظات مليئة بالفرح والهدايا اللطيفة." : "With you for every occasion, bringing joy through thoughtful little gifts."}</p>
           <div className="mt-5"><FooterSocialMediaIcon /></div>
         </div>
-        <nav aria-label={isArabic ? "روابط الموقع" : "Site links"} className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        <nav aria-label={isArabic ? "روابط الموقع" : "Site links"} className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-3">
           {groups.map((group) => <section key={group.title}>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-amber-300">{group.title}</h2>
             <ul className="flex flex-col gap-3 text-sm font-medium text-neutral-300">
