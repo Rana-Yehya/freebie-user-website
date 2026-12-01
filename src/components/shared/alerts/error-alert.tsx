@@ -5,14 +5,17 @@ interface ErrorAlertProps {
   redirectText?: string;
   isRedirecting?: boolean;
   title?: string;
+  isArabic?: boolean;
 }
 
 export default function ErrorAlert({
   error,
-  redirectText = "Redirecting...",
+  redirectText,
   isRedirecting = false,
-  title = "Error!",
+  title,
+  isArabic = false,
 }: ErrorAlertProps) {
+  const alertTitle = title ?? (isArabic ? "حدث خطأ" : "Error!");
   if (!error) return null;
 
   return (
@@ -29,13 +32,13 @@ export default function ErrorAlert({
       </div>
 
       <div className="flex-1">
-        <p className="text-sm font-medium text-red-800">{title}</p>
+        <p className="text-sm font-medium text-red-800">{alertTitle}</p>
         <p className="text-sm text-red-700 mt-0.5">{error}</p>
 
-        {isRedirecting && redirectText && (
+        {isRedirecting && (redirectText || isArabic) && (
           <div className="mt-2 flex items-center gap-2">
             <div className="w-4 h-4 border-2 border-red-600 border-t-transparent rounded-full animate-spin" />
-            <p className="text-xs text-red-600">{redirectText}</p>
+            <p className="text-xs text-red-600">{redirectText || (isArabic ? "جارٍ التحويل…" : "Redirecting...")}</p>
           </div>
         )}
       </div>

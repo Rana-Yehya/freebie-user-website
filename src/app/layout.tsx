@@ -36,7 +36,7 @@ export default function RootLayout({
       data-darkreader-proxy-injected="true"
       className={`${marhey.className} h-full antialiased`}
     >
-      <body suppressHydrationWarning className="min-h-full flex flex-col mt-12">
+      <body suppressHydrationWarning className="min-h-full flex flex-col mt-[68px]">
         <Header />
         <ErrorBoundary title="Error">{children}</ErrorBoundary>
         <Footer />

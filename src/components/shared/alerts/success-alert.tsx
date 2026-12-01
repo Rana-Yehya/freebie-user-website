@@ -4,12 +4,14 @@ interface SuccessAlertProps {
   success: string | null;
   redirectText?: string;
   isRedirecting?: boolean;
+  isArabic?: boolean;
 }
 
 export default function SuccessAlert({
   success,
-  redirectText = "Redirecting...",
+  redirectText,
   isRedirecting = false,
+  isArabic = false,
 }: SuccessAlertProps) {
   if (!success) return null;
 
@@ -27,13 +29,13 @@ export default function SuccessAlert({
       </div>
 
       <div className="flex-1">
-        <p className="text-sm font-medium text-green-800">Success!</p>
+        <p className="text-sm font-medium text-green-800">{isArabic ? "تم بنجاح" : "Success!"}</p>
         <p className="text-sm text-green-700 mt-0.5">{success}</p>
 
-        {isRedirecting && redirectText && (
+        {isRedirecting && (redirectText || isArabic) && (
           <div className="mt-2 flex items-center gap-2">
             <div className="w-4 h-4 border-2 border-green-600 border-t-transparent rounded-full animate-spin" />
-            <p className="text-xs text-green-600">{redirectText}</p>
+            <p className="text-xs text-green-600">{redirectText || (isArabic ? "جارٍ التحويل…" : "Redirecting...")}</p>
           </div>
         )}
       </div>

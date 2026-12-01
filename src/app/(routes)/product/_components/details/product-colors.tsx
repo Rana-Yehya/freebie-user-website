@@ -2,17 +2,19 @@ export default function ProductColors({
   colors,
   setSelectedVariant,
   isColorSelected,
+  isArabic = false,
 }: {
   colors?: string[] | undefined;
   setSelectedVariant: (index: number) => void;
   isColorSelected: (index: number) => boolean;
+  isArabic?: boolean;
 }) {
   return (
     colors &&
     colors.length > 0 && (
       <div>
         <p className="text-sm font-medium text-slate-700 mb-3">
-          Available Colors
+          {isArabic ? "الألوان المتاحة" : "Available Colors"}
         </p>
         <div className="flex items-center gap-3">
           {colors.map((color, index) => (
@@ -31,7 +33,7 @@ export default function ProductColors({
                         `}
               // className={`w-8 h-8 rounded-full ring-offset-2 transition-all hover:scale-110 `}
               style={{ backgroundColor: `#${color}` }}
-              aria-label={`Color ${index + 1}`}
+              aria-label={isArabic ? `اللون ${index + 1}` : `Color ${index + 1}`}
             />
           ))}
           {colors.length > 6 && (

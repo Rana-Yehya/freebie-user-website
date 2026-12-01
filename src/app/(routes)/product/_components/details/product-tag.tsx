@@ -1,4 +1,5 @@
 interface ProductTagProps {
+  isArabic?: boolean;
   isBestSeller?: boolean;
   isNew?: boolean;
   isFeatured?: boolean;
@@ -6,6 +7,7 @@ interface ProductTagProps {
 }
 
 export default function ProductTag({
+  isArabic = false,
   isBestSeller,
   isNew,
   isFeatured,
@@ -16,14 +18,14 @@ export default function ProductTag({
       {isBestSeller && (
         <span
           data-motion="badge"
-          className={`px-4 py-2 bg-honey text-white text-sm font-semibold rounded-full shadow-lg ${className}`}
+          className={`px-2.5 py-1.5 bg-honey text-white text-[11px] sm:px-4 sm:py-2 sm:text-sm font-semibold rounded-full shadow-lg ${className}`}
           style={{
             opacity: 1,
             transform: "translateY(0px)",
             filter: "blur(0px)",
           }}
         >
-          Best Seller
+          {isArabic ? "الأكثر مبيعاً" : "Best Seller"}
         </span>
       )}
 
@@ -31,14 +33,14 @@ export default function ProductTag({
       {isNew && (
         <span
           data-motion="badge"
-          className={`px-4 py-2 bg-blue-500 text-white text-sm font-semibold rounded-full shadow-lg ${className}`}
+          className={`rounded-full bg-blue-500 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg sm:px-4 sm:py-2 sm:text-sm ${className}`}
           style={{
             opacity: 1,
             transform: "translateY(0px)",
             filter: "blur(0px)",
           }}
         >
-          New
+          {isArabic ? "جديد" : "New"}
         </span>
       )}
 
@@ -46,14 +48,14 @@ export default function ProductTag({
       {isFeatured && (
         <span
           data-motion="badge"
-          className={`px-4 py-2 bg-purple-500 text-white text-xs font-semibold rounded-full shadow-lg ${className}`}
+          className={`rounded-full bg-purple-500 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg sm:px-4 sm:py-2 sm:text-xs ${className}`}
           style={{
             opacity: 1,
             transform: "translateY(0px)",
             filter: "blur(0px)",
           }}
         >
-          Featured
+          {isArabic ? "مميز" : "Featured"}
         </span>
       )}
     </>

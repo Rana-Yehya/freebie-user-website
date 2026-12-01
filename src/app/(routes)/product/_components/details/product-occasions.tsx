@@ -1,15 +1,28 @@
 import { OccasionItem } from "../../../../../types/occasion";
+import { catalogOccasions } from "@/lib/catalog";
 
 interface ProductOccasionsProps {
   occasions: OccasionItem[];
+  isArabic?: boolean;
   onOccasionClick?: (occasion: OccasionItem) => void;
 }
 
 export default function ProductOccasions({
   occasions,
+  isArabic = false,
   onOccasionClick,
 }: ProductOccasionsProps) {
   if (!occasions || occasions.length === 0) return null;
+
+  const getOccasionName = (occasion: OccasionItem) => {
+    if (!isArabic) return occasion.name?.defaultName;
+    const catalogOccasion = catalogOccasions.find(
+      (item) =>
+        (occasion.id && item.id === occasion.id) ||
+        (occasion.name?.defaultName && item.name?.defaultName === occasion.name.defaultName),
+    );
+    return occasion.name?.arName || catalogOccasion?.name?.arName || occasion.name?.defaultName;
+  };
 
   const handleClick = (occasion: OccasionItem) => {
     if (onOccasionClick) {
@@ -23,10 +36,10 @@ export default function ProductOccasions({
   };
 
   return (
-    <div className="bg-amber-50/40 rounded-lg border border-amber-200/30 p-3.5">
+    <div dir={isArabic ? "rtl" : "ltr"} className="bg-amber-50/40 rounded-lg border border-amber-200/30 p-3.5">
       <div className="flex items-center gap-1.5 mb-2">
         <span className="text-xs text-amber-600">✦</span>
-        <span className="text-xs font-medium text-amber-700">Best for</span>
+        <span className="text-xs font-medium text-amber-700">{isArabic ? "مناسب لـ" : "Best for"}</span>
       </div>
 
       <div className="flex flex-wrap gap-1.5">
@@ -39,12 +52,12 @@ export default function ProductOccasions({
             {occasion.image?.secureUrl && (
               <img
                 src={occasion.image?.secureUrl}
-                alt={occasion.name?.defaultName}
+                alt={getOccasionName(occasion)}
                 className="w-4 h-4 rounded-full object-cover transition-transform duration-200 group-hover:scale-110"
               />
             )}
             <span className="transition-colors duration-200 group-hover:text-amber-700">
-              {occasion.name?.defaultName}
+              {getOccasionName(occasion)}
             </span>
             <svg
               className="w-3 h-3 text-amber-300 opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5"

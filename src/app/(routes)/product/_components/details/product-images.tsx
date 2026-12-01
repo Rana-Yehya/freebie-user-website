@@ -1,7 +1,7 @@
 "use client";
 import { Image } from "../../../../../types/image";
 import ProductFeatures from "./product-features";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface ProductImageProps {
   sideImages: Image[];
@@ -13,6 +13,7 @@ interface ProductImageProps {
   isBestSeller?: boolean;
   isFeatured?: boolean;
   isNew?: boolean;
+  isArabic?: boolean;
 }
 
 export default function ProductImage({
@@ -25,10 +26,19 @@ export default function ProductImage({
   isBestSeller = false,
   isFeatured = false,
   isNew = false,
+  isArabic = false,
 }: ProductImageProps) {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  useEffect(() => {
+    const syncLanguage = () => setIsArabic(document.cookie.includes("freebie_language=ar"));
+    syncLanguage();
+    window.addEventListener("freebie-cart-change", syncLanguage);
+    return () => window.removeEventListener("freebie-cart-change", syncLanguage);
+  }, []);
+  const [isArabicFromCookie, setIsArabic] = useState(isArabic);
+  const arabic = isArabic || isArabicFromCookie;
   const images: Image[] = [mainImage, ...sideImages];
   // Calculate discount percentage
   const calculatedDiscount = actualPrice
@@ -48,7 +58,7 @@ export default function ProductImage({
         data-motion="image"
         className="relative rounded-3xl overflow-hidden bg-gray-50 group"
         style={{ opacity: 1, transform: "scale(1)", filter: "blur(0px)" }}
-        onMouseEnter={() => setIsZoomed(true)}
+        onMouseEnter={() => { if (window.matchMedia("(hover: hover)").matches) setIsZoomed(true); }}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
       >
@@ -71,6 +81,7 @@ export default function ProductImage({
 
         {/* Product Features Badges */}
         <ProductFeatures
+          isArabic={arabic}
           isBestSeller={isBestSeller}
           discountPercentage={calculatedDiscount}
           hasDiscount={!!actualPrice}
@@ -80,7 +91,7 @@ export default function ProductImage({
 
         {/* Zoom Indicator */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          {isZoomed ? "🔍 Zoomed" : "🔍 Hover to zoom"}
+          {arabic ? (isZoomed ? "تم التكبير" : "مرّر للتكبير") : isZoomed ? "Zoomed" : "Hover to zoom"}
         </div>
 
         {/* Image Counter */}
@@ -120,7 +131,7 @@ export default function ProductImage({
               <img
                 data-motion="image"
                 src={image.secureUrl}
-                alt={`${productName} view ${index + 1}`}
+                alt={arabic ? `${productName} - الصورة ${index + 1}` : `${productName} view ${index + 1}`}
                 className="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300"
                 style={{
                   opacity: 1,
@@ -132,7 +143,7 @@ export default function ProductImage({
           ))}
           {sideImages.length > 4 && (
             <button className="rounded-2xl overflow-hidden bg-gray-100 flex items-center justify-center text-sm font-medium text-slate-600 hover:bg-gray-200 transition-colors">
-              +{sideImages.length - 4} more
+              +{sideImages.length - 4} {arabic ? "المزيد" : "more"}
             </button>
           )}
         </div>

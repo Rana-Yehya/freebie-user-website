@@ -1,6 +1,7 @@
 import ProductTag from "./product-tag";
 
 interface ProductFeaturesProps {
+  isArabic?: boolean;
   isBestSeller?: boolean;
   discountPercentage?: number;
   hasDiscount?: boolean;
@@ -9,6 +10,7 @@ interface ProductFeaturesProps {
 }
 
 export default function ProductFeatures({
+  isArabic = false,
   isBestSeller = false,
   discountPercentage = 0,
   hasDiscount = false,
@@ -16,9 +18,10 @@ export default function ProductFeatures({
   isFeatured = false,
 }: ProductFeaturesProps) {
   return (
-    <div className="absolute top-6 left-6 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
+    <div className="absolute left-2 top-2 flex max-w-[calc(100%-1rem)] flex-wrap items-start gap-1.5 sm:left-4 sm:top-4 sm:gap-2">
       {/* Best Seller Badge */}
       <ProductTag
+        isArabic={isArabic}
         isBestSeller={isBestSeller}
         isNew={isNew}
         isFeatured={isFeatured}
@@ -27,14 +30,14 @@ export default function ProductFeatures({
       {hasDiscount && discountPercentage > 0 && (
         <span
           data-motion="badge"
-          className="px-4 py-2 bg-red-500 text-white text-sm font-semibold rounded-full shadow-lg"
+          className="rounded-full bg-red-500 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg sm:px-4 sm:py-2 sm:text-sm"
           style={{
             opacity: 1,
             transform: "translateY(0px)",
             filter: "blur(0px)",
           }}
         >
-          -{discountPercentage}%
+          {isArabic ? `خصم ${discountPercentage}%` : `-${discountPercentage}%`}
         </span>
       )}
     </div>

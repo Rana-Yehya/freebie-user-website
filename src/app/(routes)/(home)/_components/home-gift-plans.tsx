@@ -14,7 +14,7 @@ export default function HomeGiftPlans() {
   }, []);
   return (
     <section className="page-enter bg-[#fff9e9] py-12 sm:py-20" aria-labelledby="gift-plans-title">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:px-8">
+      <div className="mx-auto grid max-w-4xl gap-8 px-4 sm:px-6 lg:px-8">
         <article className="grid overflow-hidden rounded-[2rem] border border-amber-200 bg-white shadow-sm sm:grid-cols-[1.1fr_.9fr]">
           <div className="p-6 sm:p-10">
           <span className="rounded-full bg-amber-100 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-900">{isArabic ? "لمسة حب إضافية" : "A little extra love"}</span>
@@ -23,7 +23,7 @@ export default function HomeGiftPlans() {
           <Link href="/product/search" className="mt-7 inline-flex rounded-full bg-[#f8c928] px-6 py-3 font-bold text-slate-900 transition hover:bg-[#eeb51b]">{isArabic ? "تسوّق الهدايا" : "Shop gifts"}</Link>
           </div>
           <div className="relative min-h-64 bg-amber-50 sm:min-h-full">
-            <Image src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-HKo8fLQy9IHPDRlNgJKW97vZxTBbHs.png" alt={isArabic ? "بطاقة هدية Freebie مربوطة بشريط" : "Freebie handwritten gift card tied with a satin ribbon"} fill sizes="(max-width: 640px) 100vw, 40vw" className="object-cover" />
+            <Image src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-HKo8fLQy9IHPDRlNgJKW97vZxTBbHs.png" alt={isArabic ? "بطاقة هدية Freebie مربوطة بشريط" : "Freebie handwritten gift card tied with a satin ribbon"} fill unoptimized sizes="(max-width: 640px) 100vw, 40vw" className="object-contain p-6 sm:p-10" />
           </div>
         </article>
         <article className="relative overflow-hidden rounded-[2rem] bg-[#f8c928] p-8 sm:p-10">
