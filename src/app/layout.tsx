@@ -40,7 +40,7 @@ export default function RootLayout({
         <Header />
         <ErrorBoundary title="Error">{children}</ErrorBoundary>
         <Footer />
-        <GoogleTagManager gtmId="GTM-KS2N5G2N" />
+        <GoogleTagManager gtmId="GTM-WS9SQ8TC" />
       </body>
     </html>
   );
