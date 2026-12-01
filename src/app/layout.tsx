@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/shared/header/header";
 import Footer from "@/components/shared/footer/footer";
 import ErrorBoundary from "./custom-error-boundary";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const marhey = Marhey({
   subsets: ["arabic", "latin"],
@@ -39,6 +40,7 @@ export default function RootLayout({
         <Header />
         <ErrorBoundary title="Error">{children}</ErrorBoundary>
         <Footer />
+        <GoogleTagManager gtmId="GTM-KS2N5G2N" />
       </body>
     </html>
   );
