@@ -82,7 +82,7 @@ export default function HomeProducts() {
                   src={item.image}
                   alt={isArabic ? item.arabicTitle : item.title}
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover fill transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                  className="object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
                 <span className="absolute bottom-4 left-4 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-slate-800 shadow-sm">
                   {isArabic ? item.arabicLabel : item.label}

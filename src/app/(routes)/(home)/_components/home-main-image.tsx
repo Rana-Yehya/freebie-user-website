@@ -71,7 +71,7 @@ export default function HomeMainImage() {
             }
             width={1200}
             height={800}
-            className="relative aspect-[4/3] w-full priority rounded-[2rem] object-cover shadow-xl shadow-amber-950/10"
+            className="relative aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl shadow-amber-950/10"
           />
           <span className="absolute -bottom-4 left-4 rounded-full border border-amber-100 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-md sm:left-8">
             {isArabic

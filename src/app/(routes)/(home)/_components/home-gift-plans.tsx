@@ -54,7 +54,7 @@ export default function HomeGiftPlans() {
                   : "Freebie handwritten gift card tied with a satin ribbon"
               }
               sizes="(max-width: 640px) 100vw, 40vw"
-              className="object-contain p-6 sm:p-10 fill unoptimized"
+              className="object-contain p-6 sm:p-10 unoptimized"
             />
           </div>
         </article>
