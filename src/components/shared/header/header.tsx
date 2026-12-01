@@ -132,7 +132,6 @@ export default function Header() {
               {/* WhatsApp */}
               <a
                 href="https://wa.me/?text=Hello%20Freebie"
-                target="_blank"
                 rel="noreferrer"
                 aria-label={
                   isArabic
