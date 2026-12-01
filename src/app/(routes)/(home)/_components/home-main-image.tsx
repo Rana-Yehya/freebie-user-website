@@ -62,7 +62,7 @@ export default function HomeMainImage() {
             className="absolute -inset-4 rounded-[2.5rem] bg-amber-200/50 blur-2xl"
             aria-hidden="true"
           />
-          <Image
+          <img
             src="/hero.png"
             alt={
               isArabic
@@ -71,8 +71,7 @@ export default function HomeMainImage() {
             }
             width={1200}
             height={800}
-            priority
-            className="relative aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl shadow-amber-950/10"
+            className="relative aspect-[4/3] w-full priority rounded-[2rem] object-cover shadow-xl shadow-amber-950/10"
           />
           <span className="absolute -bottom-4 left-4 rounded-full border border-amber-100 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-md sm:left-8">
             {isArabic

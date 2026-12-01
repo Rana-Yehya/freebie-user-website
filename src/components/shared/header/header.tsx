@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import img from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -22,10 +22,14 @@ export default function Header() {
   const isArabic = language === "ar";
 
   useEffect(() => {
-    const syncCartCount = () => setCartCount(readClientCart().reduce((count, item) => count + item.quantity, 0));
+    const syncCartCount = () =>
+      setCartCount(
+        readClientCart().reduce((count, item) => count + item.quantity, 0),
+      );
     syncCartCount();
     window.addEventListener("freebie-cart-change", syncCartCount);
-    return () => window.removeEventListener("freebie-cart-change", syncCartCount);
+    return () =>
+      window.removeEventListener("freebie-cart-change", syncCartCount);
   }, []);
 
   useEffect(() => {
@@ -35,8 +39,14 @@ export default function Header() {
     const lang = document.cookie.includes("freebie_language=ar") ? "ar" : "en";
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    const frame = requestAnimationFrame(() => { setIsDark(dark); setLanguage(lang); });
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); };
+    const frame = requestAnimationFrame(() => {
+      setIsDark(dark);
+      setLanguage(lang);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -69,38 +79,142 @@ export default function Header() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ${scrolled ? "rounded-b-2xl bg-white/90 shadow-sm backdrop-blur-md dark:bg-[#1f1c15]/95" : "bg-transparent"}`}>
+      <header
+        className={`fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ${scrolled ? "rounded-b-2xl bg-white/90 shadow-sm backdrop-blur-md dark:bg-[#1f1c15]/95" : "bg-transparent"}`}
+      >
         <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex min-h-12 items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-            <Link href="/" title={isArabic ? "الرئيسية" : "Freebie home"} className="flex min-w-0 items-center gap-2 rounded-full transition hover:opacity-80">
-              <Image src="/logo.png" alt="Freebie Gifts" width={40} height={40} className="size-10 shrink-0 object-contain" />
-              <span className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">Freebie<span className="text-amber-400">.</span></span>
+            <Link
+              href="/"
+              title={isArabic ? "الرئيسية" : "Freebie home"}
+              className="flex min-w-0 items-center gap-2 rounded-full transition hover:opacity-80"
+            >
+              <img
+                src="/logo.png"
+                alt="Freebie Gifts"
+                width={40}
+                height={40}
+                className="size-10 shrink-0 object-contain"
+              />
+              <span className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
+                Freebie<span className="text-amber-400">.</span>
+              </span>
             </Link>
-            <nav aria-label={isArabic ? "التنقل الرئيسي" : "Main navigation"} className="hidden justify-center lg:flex">
+            <nav
+              aria-label={isArabic ? "التنقل الرئيسي" : "Main navigation"}
+              className="hidden justify-center lg:flex"
+            >
               <ul className="flex items-center gap-1">
-                {[["/", isArabic ? "الرئيسية" : "Home"], ["/about-us", isArabic ? "من نحن" : "About"], ["/product/search", isArabic ? "المنتجات" : "Products"], ["/contact-us", isArabic ? "تواصل معنا" : "Contact Us"]].map(([href, title]) => <li key={href}><HeaderNavItem href={href} title={title} scrolled={scrolled} /></li>)}
+                {[
+                  ["/", isArabic ? "الرئيسية" : "Home"],
+                  ["/about-us", isArabic ? "من نحن" : "About"],
+                  ["/product/search", isArabic ? "المنتجات" : "Products"],
+                  ["/contact-us", isArabic ? "تواصل معنا" : "Contact Us"],
+                ].map(([href, title]) => (
+                  <li key={href}>
+                    <HeaderNavItem
+                      href={href}
+                      title={title}
+                      scrolled={scrolled}
+                    />
+                  </li>
+                ))}
               </ul>
             </nav>
             <div className="flex items-center justify-self-end gap-1.5 sm:gap-2">
-              <a href="https://wa.me/?text=Hello%20Freebie" target="_blank" rel="noreferrer" aria-label={isArabic ? "تواصل معنا عبر واتساب" : "Chat with us on WhatsApp"} className="hidden size-9 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:bg-[#1faf57] sm:inline-flex">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-current"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.47 0 .1 5.37.1 11.97c0 2.11.55 4.17 1.59 5.99L0 24l6.2-1.63a11.95 11.95 0 0 0 5.87 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.53-8.41ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.68.97.98-3.59-.23-.37a9.91 9.91 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.83 9.83 0 0 1 7.01 2.91 9.83 9.83 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.95 9.9Zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z" /></svg>
+              <a
+                href="https://wa.me/?text=Hello%20Freebie"
+                target="_blank"
+                rel="noreferrer"
+                aria-label={
+                  isArabic
+                    ? "تواصل معنا عبر واتساب"
+                    : "Chat with us on WhatsApp"
+                }
+                className="hidden size-9 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:bg-[#1faf57] sm:inline-flex"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="size-5 fill-current"
+                >
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.47 0 .1 5.37.1 11.97c0 2.11.55 4.17 1.59 5.99L0 24l6.2-1.63a11.95 11.95 0 0 0 5.87 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.53-8.41ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.68.97.98-3.59-.23-.37a9.91 9.91 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.83 9.83 0 0 1 7.01 2.91 9.83 9.83 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.95 9.9Zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z" />
+                </svg>
               </a>
-              <button type="button" onClick={openCart} aria-label={isArabic ? `سلة التسوق، ${cartCount} منتجات` : `Shopping cart, ${cartCount} items`} className="relative hidden size-10 items-center justify-center rounded-full hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:hover:bg-white/10 sm:inline-flex">
-                <Image src="/cart.svg" alt="" width={21} height={21} className={isDark ? "brightness-0 invert" : "brightness-0"} />
-                {cartCount > 0 && <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold leading-none text-white">{cartCount > 99 ? "99+" : cartCount}</span>}
+              <button
+                type="button"
+                onClick={openCart}
+                aria-label={
+                  isArabic
+                    ? `سلة التسوق، ${cartCount} منتجات`
+                    : `Shopping cart, ${cartCount} items`
+                }
+                className="relative hidden size-10 items-center justify-center rounded-full hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:hover:bg-white/10 sm:inline-flex"
+              >
+                <img
+                  src="/cart.svg"
+                  alt=""
+                  width={21}
+                  height={21}
+                  className={isDark ? "brightness-0 invert" : "brightness-0"}
+                />
+                {cartCount > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-0.5 -top-0.5 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold leading-none text-white"
+                  >
+                    {cartCount > 99 ? "99+" : cartCount}
+                  </span>
+                )}
               </button>
-              <button type="button" aria-label={isArabic ? "افتح القائمة" : "Open menu"} title={isArabic ? "القائمة" : "Open menu"} onClick={() => setMenuClicked(true)} className="inline-flex size-10 items-center justify-center rounded-full hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:hover:bg-white/10 lg:hidden">
-                <Image src="/menu.svg" alt="" width={24} height={24} className={isDark ? "brightness-0 invert" : "brightness-0"} />
+              <button
+                type="button"
+                aria-label={isArabic ? "افتح القائمة" : "Open menu"}
+                title={isArabic ? "القائمة" : "Open menu"}
+                onClick={() => setMenuClicked(true)}
+                className="inline-flex size-10 items-center justify-center rounded-full hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:hover:bg-white/10 lg:hidden"
+              >
+                <img
+                  src="/menu.svg"
+                  alt=""
+                  width={24}
+                  height={24}
+                  className={isDark ? "brightness-0 invert" : "brightness-0"}
+                />
               </button>
-              <button type="button" aria-label={isArabic ? "افتح القائمة" : "Open menu"} onClick={() => setMenuClicked(true)} className="hidden size-10 items-center justify-center rounded-full hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-amber-700 dark:hover:bg-white/10 lg:inline-flex">
-                <Image src="/menu.svg" alt="" width={22} height={22} className={isDark ? "brightness-0 invert" : "brightness-0"} />
+              <button
+                type="button"
+                aria-label={isArabic ? "افتح القائمة" : "Open menu"}
+                onClick={() => setMenuClicked(true)}
+                className="hidden size-10 items-center justify-center rounded-full hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-amber-700 dark:hover:bg-white/10 lg:inline-flex"
+              >
+                <img
+                  src="/menu.svg"
+                  alt=""
+                  width={22}
+                  height={22}
+                  className={isDark ? "brightness-0 invert" : "brightness-0"}
+                />
               </button>
             </div>
           </div>
         </div>
       </header>
-      {menuClicked && <SideMenu language={language} isDark={isDark} onToggleTheme={toggleTheme} onChangeLanguage={changeLanguage} onClick={() => setMenuClicked(false)} />}
-      {pathname !== "/cart" && orderDockVisible && <OrderDock openRequest={cartOpenRequest} onClose={() => setOrderDockVisible(false)} />}
+      {menuClicked && (
+        <SideMenu
+          language={language}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+          onChangeLanguage={changeLanguage}
+          onClick={() => setMenuClicked(false)}
+        />
+      )}
+      {pathname !== "/cart" && orderDockVisible && (
+        <OrderDock
+          openRequest={cartOpenRequest}
+          onClose={() => setOrderDockVisible(false)}
+        />
+      )}
     </>
   );
 }

@@ -87,7 +87,7 @@ export default function RatingDisplay({
               disabled={!interactive}
               aria-label={`${starIndex} stars`}
             >
-              <Image
+              <img
                 src={src}
                 alt={`${starType} star`}
                 width={size * 4}
