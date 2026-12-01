@@ -75,7 +75,6 @@ export default function CategoryDisplay() {
                       ? (category.name?.arName ?? "مجموعة منتجات")
                       : (category.name?.defaultName ?? "Product collection")
                   }
-                  fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />

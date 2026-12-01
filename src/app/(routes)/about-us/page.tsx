@@ -19,7 +19,6 @@ export default function AboutUs() {
             width={900}
             height={900}
             className="aspect-square w-full object-cover"
-            priority
           />
         </div>
         <div className="max-w-xl">
