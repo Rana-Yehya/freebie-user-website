@@ -45,7 +45,7 @@ export default function HomeGiftPlans() {
               {isArabic ? "تسوّق الهدايا" : "Shop gifts"}
             </Link>
           </div>
-          <div className="relative min-h-64 bg-amber-50 sm:min-h-full">
+          <div className="relative flex min-h-64 items-center justify-center bg-amber-50 sm:min-h-full">
             <img
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-HKo8fLQy9IHPDRlNgJKW97vZxTBbHs.png"
               alt={
@@ -54,7 +54,7 @@ export default function HomeGiftPlans() {
                   : "Freebie handwritten gift card tied with a satin ribbon"
               }
               sizes="(max-width: 640px) 100vw, 40vw"
-              className="object-contain p-6 sm:p-10 unoptimized"
+              className="absolute inset-0 h-full w-full object-contain object-center p-6 sm:p-10 unoptimized"
             />
           </div>
         </article>
