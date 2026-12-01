@@ -33,15 +33,21 @@ export default function CookieCartPage() {
   useEffect(() => {
     const arabic = document.cookie.includes("freebie_language=ar");
     const savedItems = readItems();
+    const normalizedItems = savedItems.some((item) => item.id !== GIFT_CARD_ID)
+      ? savedItems
+      : savedItems.filter((item) => item.id !== GIFT_CARD_ID);
+    if (normalizedItems.length !== savedItems.length) writeItems(normalizedItems);
     requestAnimationFrame(() => {
       setIsArabic(arabic);
-      setItems(savedItems);
+      setItems(normalizedItems);
     });
   }, []);
   const total = useMemo(() => items.reduce((sum, item) => sum + item.price * item.quantity, 0), [items]);
   const save = (next: Item[]) => {
-    setItems(next);
-    writeItems(next);
+    const hasProducts = next.some((item) => item.id !== GIFT_CARD_ID);
+    const normalized = hasProducts ? next : next.filter((item) => item.id !== GIFT_CARD_ID);
+    setItems(normalized);
+    writeItems(normalized);
     window.dispatchEvent(new Event("freebie-cart-change"));
   };
   const message = `${isArabic ? "مرحباً، أود طلب:" : "Hello, I would like to order:"}\n${items.map((item) => `${displayItemName(item)} × ${item.quantity} — ${item.price * item.quantity} ${isArabic ? "ج.م" : "EGP"}${item.giftMessage ? `\n${isArabic ? "رسالة البطاقة" : "Gift note"}: ${item.giftMessage}` : ""}`).join("\n")}\n${isArabic ? "الإجمالي" : "Total"}: ${total} ${isArabic ? "ج.م" : "EGP"}`;
@@ -50,13 +56,13 @@ export default function CookieCartPage() {
     <div className="mx-auto max-w-4xl rounded-[2rem] border border-amber-200 bg-white p-6 shadow-sm sm:p-10">
       <p className="text-sm font-bold uppercase tracking-[.18em] text-amber-700">{isArabic ? "طلبك" : "Your order"}</p>
       <h1 className="mt-2 text-3xl font-bold text-slate-900">{isArabic ? "سلة التسوق" : "Shopping cart"}</h1>
-      <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+      {items.some((item) => item.id !== GIFT_CARD_ID) && <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
         <label className="flex cursor-pointer items-center gap-3 font-semibold text-slate-900">
           <input type="checkbox" checked={items.some((item) => item.id === GIFT_CARD_ID)} onChange={(event) => save(event.target.checked ? [...items, { id: GIFT_CARD_ID, name: isArabic ? "بطاقة هدية مكتوبة بخط اليد" : "Freebie Handwritten Gift Card", price: 30, quantity: 1, imageUrl: GIFT_CARD_IMAGE, giftMessage: "" }] : items.filter((item) => item.id !== GIFT_CARD_ID))} className="size-4 accent-amber-500" />
           {isArabic ? "أضف بطاقة هدية مكتوبة بخط اليد — 30 ج.م" : "Add a handwritten gift card — 30 EGP"}
         </label>
         {items.some((item) => item.id === GIFT_CARD_ID) && <label className="mt-3 block text-sm font-medium text-slate-700">{isArabic ? "رسالتك للبطاقة" : "Your gift card message"}<textarea value={items.find((item) => item.id === GIFT_CARD_ID)?.giftMessage ?? ""} onChange={(event) => save(items.map((item) => item.id === GIFT_CARD_ID ? { ...item, giftMessage: event.target.value } : item))} rows={3} className="mt-1 w-full resize-y rounded-xl border border-amber-200 bg-white p-3 text-slate-900 outline-none focus:ring-2 focus:ring-amber-300" placeholder={isArabic ? "اكتب رسالتك هنا..." : "Write your note or signature here..."} /></label>}
-      </div>
+      </div>}
       {items.length === 0 ? <div className="py-12 text-center"><p className="text-slate-600">{isArabic ? "سلتك فارغة حالياً." : "Your basket is empty for now."}</p><Link href="/product/search" className="mt-5 inline-flex rounded-full bg-[#f8c928] px-6 py-3 font-bold text-slate-900">{isArabic ? "اكتشف المنتجات" : "Explore products"}</Link></div> : <>
         <ul className="mt-8 divide-y divide-amber-100">
           {items.map((item) => <li key={item.id} dir={isArabic ? "rtl" : "ltr"} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 py-5 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto]">
