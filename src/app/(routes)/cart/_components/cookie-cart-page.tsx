@@ -61,6 +61,13 @@ export default function CookieCartPage() {
       setIsArabic(arabic);
       setItems(normalizedItems);
     });
+
+    // This pushes an event to GTM every time the cart page mounts,
+    // regardless of whether they used router.push, a normal link, or a refresh!
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "cart_page_view",
+    });
   }, []);
   const total = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
