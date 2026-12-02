@@ -36,11 +36,14 @@ export default function RootLayout({
       data-darkreader-proxy-injected="true"
       className={`${marhey.className} h-full antialiased`}
     >
-      <body suppressHydrationWarning className="min-h-full flex flex-col mt-[68px]">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col mt-[68px]"
+      >
         <Header />
         <ErrorBoundary title="Error">{children}</ErrorBoundary>
         <Footer />
-        <GoogleTagManager gtmId="GTM-WS9SQ8TC" />
+        <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID!} />
       </body>
     </html>
   );

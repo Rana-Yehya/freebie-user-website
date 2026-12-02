@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { catalogProducts } from "@/lib/catalog";
 import { useEffect, useMemo, useState } from "react";
-
+import { usePathname, useSearchParams } from "next/navigation";
 type Item = {
   id: string;
   name: string;
@@ -40,7 +40,8 @@ function readItems(): Item[] {
 export default function CookieCartPage() {
   const [items, setItems] = useState<Item[]>([]);
   const [isArabic, setIsArabic] = useState(false);
-
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const displayItemName = (item: Item) => {
     if (!isArabic) return item.name;
     if (item.id === GIFT_CARD_ID) return "بطاقة هدية مكتوبة بخط اليد";
@@ -61,14 +62,19 @@ export default function CookieCartPage() {
       setIsArabic(arabic);
       setItems(normalizedItems);
     });
+  }, []);
+  useEffect(() => {
+    const query = searchParams.toString();
+    const pagePath = query ? `${pathname}?${query}` : pathname;
 
-    // This pushes an event to GTM every time the cart page mounts,
-    // regardless of whether they used router.push, a normal link, or a refresh!
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: "cart_page_view",
+      page_path: pagePath,
+      page_location: window.location.href,
+      page_title: document.title,
     });
-  }, []);
+  }, [pathname, searchParams]);
   const total = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
     [items],

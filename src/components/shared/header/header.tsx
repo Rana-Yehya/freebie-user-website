@@ -133,6 +133,7 @@ export default function Header() {
               <a
                 href="https://wa.me/?text=Hello%20Freebie"
                 rel="noreferrer"
+                target="_blank"
                 aria-label={
                   isArabic
                     ? "تواصل معنا عبر واتساب"
