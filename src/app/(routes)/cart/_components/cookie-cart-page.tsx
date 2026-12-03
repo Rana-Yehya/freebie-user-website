@@ -63,18 +63,18 @@ export default function CookieCartPage() {
       setItems(normalizedItems);
     });
   }, []);
-  useEffect(() => {
-    const query = searchParams.toString();
-    const pagePath = query ? `${pathname}?${query}` : pathname;
+  // useEffect(() => {
+  //   const query = searchParams.toString();
+  //   const pagePath = query ? `${pathname}?${query}` : pathname;
 
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: "cart_page_view",
-      page_path: pagePath,
-      page_location: window.location.href,
-      page_title: document.title,
-    });
-  }, [pathname, searchParams]);
+  //   window.dataLayer = window.dataLayer || [];
+  //   window.dataLayer.push({
+  //     event: "cart_page_view",
+  //     page_path: pagePath,
+  //     page_location: window.location.href,
+  //     page_title: document.title,
+  //   });
+  // }, [pathname, searchParams]);
   const total = useMemo(
     () => items.reduce((sum, item) => sum + item.price * item.quantity, 0),
     [items],
@@ -272,6 +272,7 @@ export default function CookieCartPage() {
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(message)}`}
                 target="_blank"
+                id="ready-to-order-btn"
                 rel="noreferrer"
                 className="rounded-full bg-[#f8c928] px-7 py-3 font-bold text-slate-900 hover:bg-[#eeb51b]"
               >

@@ -104,6 +104,7 @@ export default function OrderDock({
         <a
           href={`https://wa.me/?text=${encodeURIComponent(message)}`}
           target="_blank"
+          id="ready-to-order-btn"
           rel="noreferrer"
           className="shrink-0 rounded-full bg-[#f8c928] px-3 py-2 text-xs font-bold text-slate-900 transition hover:bg-[#eeb51b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-800 sm:px-5 sm:py-3 sm:text-sm"
         >

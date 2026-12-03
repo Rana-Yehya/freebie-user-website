@@ -4,6 +4,7 @@ interface CustomButtonProps {
   children?: React.ReactNode;
   onClick: () => void;
   disabled?: boolean;
+  id?: string;
   className?: string; // Add a new prop for additional class names
 }
 
@@ -14,12 +15,14 @@ export default function CustomButton({
   children,
   disabled = false,
   className = "bg-white",
+  id,
 }: CustomButtonProps) {
   return (
     <button
       data-motion="button"
       type={type}
       // href={href}
+      id={id}
       disabled={disabled}
       onClick={onClick}
       title={title}

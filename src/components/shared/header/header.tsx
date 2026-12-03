@@ -139,15 +139,15 @@ export default function Header() {
                     ? "تواصل معنا عبر واتساب"
                     : "Chat with us on WhatsApp"
                 }
-                className="hidden size-9 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:bg-[#1faf57] sm:inline-flex"
+                className="text-white hidden size-9 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:bg-[#1faf57] sm:inline-flex"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="size-5 fill-current"
-                >
-                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.47 0 .1 5.37.1 11.97c0 2.11.55 4.17 1.59 5.99L0 24l6.2-1.63a11.95 11.95 0 0 0 5.87 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.53-8.41ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.68.97.98-3.59-.23-.37a9.91 9.91 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89a9.83 9.83 0 0 1 7.01 2.91 9.83 9.83 0 0 1 2.9 7.01c0 5.46-4.44 9.9-9.95 9.9Zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.08 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z" />
-                </svg>
+                <img
+                  src="/wa.svg"
+                  alt="WA"
+                  width={21}
+                  height={21}
+                  className="pointer-events-none brightness-0 invert"
+                />
               </a>
 
               {/* Language — visible on ALL screens (incl. large) */}

@@ -46,7 +46,7 @@ export const catalogProducts: ProductItem[] = [
     id: "coloring-garden",
     name: { defaultName: "Little Garden Coloring Book", arName: "كتاب تلوين الحديقة الصغيرة" },
     description: { defaultName: "A cheerful coloring book filled with flowers, friendly bugs, and garden discoveries.", arName: "كتاب تلوين ممتع مليء بالزهور والحشرات اللطيفة واكتشافات الحديقة." },
-    detailedDescription: { defaultName: "A lovely screen-free activity for quiet afternoons, creative play, and thoughtful gifting. Includes a variety of playful illustrations ready for little artists to make their own." },
+    detailedDescription: { defaultName: "<p>A lovely screen-free activity for quiet afternoons, creative play, and thoughtful gifting. Includes a variety of playful illustrations ready for little artists to make their own.</p>" },
     mainImage: { secureUrl: "/coloring-books.png" },
     images: [{ secureUrl: "/coloring-books.png" }],
     price: 180,

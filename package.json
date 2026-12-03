@@ -27,5 +27,8 @@
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "jsdom": "25.0.1"
   }
 }

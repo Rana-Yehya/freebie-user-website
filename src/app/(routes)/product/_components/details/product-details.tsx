@@ -30,10 +30,12 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   const [success, setSuccess] = useState<string | null>(null);
   const [isArabic, setIsArabic] = useState(false);
   useEffect(() => {
-    const syncLanguage = () => setIsArabic(document.cookie.includes("freebie_language=ar"));
+    const syncLanguage = () =>
+      setIsArabic(document.cookie.includes("freebie_language=ar"));
     syncLanguage();
     window.addEventListener("freebie-cart-change", syncLanguage);
-    return () => window.removeEventListener("freebie-cart-change", syncLanguage);
+    return () =>
+      window.removeEventListener("freebie-cart-change", syncLanguage);
   }, []);
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(
     product?.productVariant?.at(0) ?? null,
@@ -51,16 +53,25 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
   const catalogMatch = catalogProducts.find(
     (item) =>
       (product.id && item.id === product.id) ||
-      (product.name?.defaultName && item.name?.defaultName === product.name.defaultName),
+      (product.name?.defaultName &&
+        item.name?.defaultName === product.name.defaultName),
   );
   const productName: string = isArabic
-    ? product.name?.arName || catalogMatch?.name?.arName || product.name?.defaultName || "المنتج"
+    ? product.name?.arName ||
+      catalogMatch?.name?.arName ||
+      product.name?.defaultName ||
+      "المنتج"
     : product.name?.defaultName || "Product";
   const productDescription: string = isArabic
-    ? product.description?.arName || catalogMatch?.description?.arName || product.description?.defaultName || ""
+    ? product.description?.arName ||
+      catalogMatch?.description?.arName ||
+      product.description?.defaultName ||
+      ""
     : product.description?.defaultName || "";
   const detailedDescription = isArabic
-    ? product.detailedDescription?.arName || catalogMatch?.detailedDescription?.arName || product.detailedDescription?.defaultName
+    ? product.detailedDescription?.arName ||
+      catalogMatch?.detailedDescription?.arName ||
+      product.detailedDescription?.defaultName
     : product.detailedDescription?.defaultName;
 
   // Get category
@@ -77,7 +88,12 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
     (item) => item.color,
   );
 
-  const relatedProducts = catalogProducts.filter((item) => item.id !== product.id && item.category?.id === product.category?.id).slice(0, 3);
+  const relatedProducts = catalogProducts
+    .filter(
+      (item) =>
+        item.id !== product.id && item.category?.id === product.category?.id,
+    )
+    .slice(0, 3);
   const handleQuantityChange = (type: "increase" | "decrease") => {
     if (type === "increase") {
       setQuantity((prev) => prev + 1);
@@ -99,9 +115,17 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         imageUrl: product.mainImage?.secureUrl,
       });
       setQuantity(1);
-      setSuccess(isArabic ? "تمت إضافة المنتج إلى سلتك." : "Added to your basket. Your order is saved in this browser.");
+      setSuccess(
+        isArabic
+          ? "تمت إضافة المنتج إلى سلتك."
+          : "Added to your basket. Your order is saved in this browser.",
+      );
     } catch {
-      setError(isArabic ? "تعذر حفظ هذا المنتج. يرجى المحاولة مرة أخرى." : "Could not save this item. Please try again.");
+      setError(
+        isArabic
+          ? "تعذر حفظ هذا المنتج. يرجى المحاولة مرة أخرى."
+          : "Could not save this item. Please try again.",
+      );
     } finally {
       setLoadingCart(false);
     }
@@ -109,7 +133,10 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
 
   return (
     <>
-      <div dir={isArabic ? "rtl" : "ltr"} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        dir={isArabic ? "rtl" : "ltr"}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
         {/* Asymmetric 8/4 Split */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
           {/* Large Image Section */}
@@ -188,7 +215,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               <ProductDimensions product={product} isArabic={isArabic} />
 
               {/* Detailed Description */}
-              {detailedDescription && (
+              {detailedDescription && detailedDescription !== "" && (
                 <ProductDetailedDescription title={detailedDescription} />
               )}
             </div>
@@ -229,11 +256,23 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                 isArabic={isArabic}
               />
               <SuccessAlert
-                success={success ? (isArabic ? "تمت إضافة المنتج إلى سلتك." : "Added to your basket. Your order is saved in this browser.") : null}
+                success={
+                  success
+                    ? isArabic
+                      ? "تمت إضافة المنتج إلى سلتك."
+                      : "Added to your basket. Your order is saved in this browser."
+                    : null
+                }
                 isArabic={isArabic}
               />
               <ErrorAlert
-                error={error ? (isArabic ? "تعذر حفظ هذا المنتج. يرجى المحاولة مرة أخرى." : "Could not save this item. Please try again.") : null}
+                error={
+                  error
+                    ? isArabic
+                      ? "تعذر حفظ هذا المنتج. يرجى المحاولة مرة أخرى."
+                      : "Could not save this item. Please try again."
+                    : null
+                }
                 isArabic={isArabic}
               />
 
@@ -246,28 +285,70 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
 
               <CustomButton
                 onClick={() => {
-                  const total = ((product.price ?? 0) + (selectedVariant?.additionalPrice ?? 0)) * quantity;
-                  const message = isArabic ? `مرحباً، أود طلب: ${productName} × ${quantity} — ${total} ج.م` : `Hello, I would like to order: ${productName} × ${quantity} — ${total} EGP`;
-                  window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+                  const total =
+                    ((product.price ?? 0) +
+                      (selectedVariant?.additionalPrice ?? 0)) *
+                    quantity;
+                  const message = isArabic
+                    ? `مرحباً، أود طلب: ${productName} × ${quantity} — ${total} ج.م`
+                    : `Hello, I would like to order: ${productName} × ${quantity} — ${total} EGP`;
+                  // This delay is for catching the trigger of GTM
+                  setTimeout(() => {
+                    window.open(
+                      `https://wa.me/?text=${encodeURIComponent(message)}`,
+                      "_blank",
+                      "noopener,noreferrer",
+                    );
+                  }, 150);
                 }}
+                id="buy-now-btn"
                 data-motion="button"
                 className="h-12 w-full bg-primary text-sm font-semibold transition-all duration-300 hover:bg-honey hover:text-white sm:h-14 sm:text-base"
-                title={isArabic ? `اطلب الآن — ${((product.price ?? 0) * quantity).toFixed(0)} ج.م` : `Buy Now — ${((product.price ?? 0) * quantity).toFixed(0)} EGP`}
+                title={
+                  isArabic
+                    ? `اطلب الآن — ${((product.price ?? 0) * quantity).toFixed(0)} ج.م`
+                    : `Buy Now — ${((product.price ?? 0) * quantity).toFixed(0)} EGP`
+                }
               />
             </div>
           </div>
         </div>
       </div>
-      <section dir={isArabic ? "rtl" : "ltr"} className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="related-products-title">
+      <section
+        dir={isArabic ? "rtl" : "ltr"}
+        className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8"
+        aria-labelledby="related-products-title"
+      >
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[.16em] text-amber-700">{isArabic ? "المزيد من الهدايا" : "More to love"}</p>
-            <h2 id="related-products-title" className="mt-1 text-2xl font-bold text-slate-900">{isArabic ? "منتجات مشابهة" : "Related to this product"}</h2>
+            <p className="text-sm font-bold uppercase tracking-[.16em] text-amber-700">
+              {isArabic ? "المزيد من الهدايا" : "More to love"}
+            </p>
+            <h2
+              id="related-products-title"
+              className="mt-1 text-2xl font-bold text-slate-900"
+            >
+              {isArabic ? "منتجات مشابهة" : "Related to this product"}
+            </h2>
           </div>
-          {product.category?.id && <Link href={`/product/search?categoryId=${product.category.id}`} className="font-semibold text-amber-800 underline-offset-4 hover:underline">{isArabic ? "استكشف المجموعة" : "Explore collection"}</Link>}
+          {product.category?.id && (
+            <Link
+              href={`/product/search?categoryId=${product.category.id}`}
+              className="font-semibold text-amber-800 underline-offset-4 hover:underline"
+            >
+              {isArabic ? "استكشف المجموعة" : "Explore collection"}
+            </Link>
+          )}
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {(relatedProducts.length ? relatedProducts : catalogProducts.filter((item) => item.id !== product.id).slice(0, 3)).map((item) => <ProductCard key={item.id} product={item} isArabic={isArabic} />)}
+          {(relatedProducts.length
+            ? relatedProducts
+            : catalogProducts
+                .filter((item) => item.id !== product.id)
+                .slice(0, 3)
+          ).map((item) => (
+            <ProductCard key={item.id} product={item} isArabic={isArabic} />
+          ))}
         </div>
       </section>
     </>
