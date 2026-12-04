@@ -134,7 +134,7 @@ export default function SideMenu({
                 {isArabic ? "سلة التسوق" : "Shopping cart"}
               </Link>
             </li>
-            <li>
+            {/* <li>
               <a
                 href="https://wa.me/?text=Hello%20Freebie"
                 target="_blank"
@@ -144,7 +144,7 @@ export default function SideMenu({
               >
                 {isArabic ? "تحدث معنا على واتساب" : "Chat on WhatsApp"}
               </a>
-            </li>
+            </li> */}
           </ul>
         </nav>
         <section

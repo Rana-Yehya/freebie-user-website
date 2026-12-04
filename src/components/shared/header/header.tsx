@@ -134,12 +134,13 @@ export default function Header() {
                 href="https://wa.me/?text=Hello%20Freebie"
                 rel="noreferrer"
                 target="_blank"
+                id="whatsapp-btn"
                 aria-label={
                   isArabic
                     ? "تواصل معنا عبر واتساب"
                     : "Chat with us on WhatsApp"
                 }
-                className="text-white hidden size-9 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:bg-[#1faf57] sm:inline-flex"
+                className="text-white size-9 items-center justify-center rounded-full bg-[#25D366] text-white transition hover:bg-[#1faf57] inline-flex"
               >
                 <img
                   src="/wa.svg"

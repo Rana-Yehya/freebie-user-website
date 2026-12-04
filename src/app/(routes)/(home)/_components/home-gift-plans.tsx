@@ -93,7 +93,7 @@ export default function HomeGiftPlans() {
             href="/product/search"
             className="mt-8 inline-flex rounded-full border-2 border-slate-900 px-6 py-3 font-bold text-slate-900 transition hover:bg-slate-900 hover:text-white"
           >
-            {isArabic ? "اكتشف الأقسام" : "Explore categories"}
+            {isArabic ? "اكتشف المزيد" : "Explore More"}
           </Link>
         </article>
       </div>
