@@ -88,7 +88,7 @@ export default function ProductCard({
               product.category?.name?.defaultName)
             : product.category?.name?.defaultName}
         </p>
-        <p className="pointer-events-auto relative z-10 mt-2 text-lg font-bold text-slate-900 after:absolute after:inset-0 after:z-0 hover:text-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600">
+        <p className="pointer relative z-10 mt-2 text-lg font-bold text-slate-900 after:absolute after:inset-0 after:z-0 hover:text-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600">
           {productName}
         </p>
         <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-slate-600">

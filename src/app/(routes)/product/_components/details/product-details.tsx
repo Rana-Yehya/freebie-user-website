@@ -293,13 +293,13 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     ? `مرحباً، أود طلب: ${productName} × ${quantity} — ${total} ج.م`
                     : `Hello, I would like to order: ${productName} × ${quantity} — ${total} EGP`;
                   // This delay is for catching the trigger of GTM
-                  setTimeout(() => {
-                    window.open(
-                      `https://wa.me/?text=${encodeURIComponent(message)}`,
-                      "_blank",
-                      "noopener,noreferrer",
-                    );
-                  }, 150);
+                  // setTimeout(() => {
+                  window.open(
+                    `https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}?text=${encodeURIComponent(message)}`,
+                    "_blank",
+                    "noopener,noreferrer",
+                  );
+                  // }, 150);
                 }}
                 id="buy-now-btn"
                 data-motion="button"

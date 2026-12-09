@@ -136,7 +136,7 @@ export default function SideMenu({
             </li>
             {/* <li>
               <a
-                href="https://wa.me/?text=Hello%20Freebie"
+              href={`https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}?text=Hello%20Freebie`}
                 target="_blank"
                 rel="noreferrer"
                 onClick={handleClose}

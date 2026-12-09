@@ -131,7 +131,7 @@ export default function Header() {
             <div className="flex items-center justify-self-end gap-1.5 sm:gap-2">
               {/* WhatsApp */}
               <a
-                href="https://wa.me/?text=Hello%20Freebie"
+                href={`https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}?text=Hello%20Freebie`}
                 rel="noreferrer"
                 target="_blank"
                 id="whatsapp-btn"

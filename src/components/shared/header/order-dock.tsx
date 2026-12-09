@@ -102,7 +102,7 @@ export default function OrderDock({
           </span>
         </button>
         <a
-          href={`https://wa.me/?text=${encodeURIComponent(message)}`}
+          href={`https://wa.me/${process.env.NEXT_PUBLIC_PHONE_NUMBER}?text=${encodeURIComponent(message)}`}
           target="_blank"
           id="ready-to-order-btn"
           rel="noreferrer"
