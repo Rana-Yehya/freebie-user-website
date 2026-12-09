@@ -81,7 +81,7 @@ export default function ProductCard({
           </span>
         )}
       </div>
-      <div className="pointer-events-none relative flex flex-1 flex-col p-5">
+      <div className="pointer relative flex flex-1 flex-col p-5">
         <p className="text-xs font-bold uppercase tracking-[.12em] text-amber-700">
           {arabic
             ? (product.category?.name?.arName ??
