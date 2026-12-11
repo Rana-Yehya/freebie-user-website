@@ -38,7 +38,7 @@ export const totals = (order: ManagedOrder) => {
 };
 export function normalizeOrder(order: ManagedOrder): ManagedOrder {
   const financials = totals(order);
-  const payment: Order["payment"] = financials.paid >= financials.total && financials.total > 0 ? "Paid" : financials.paid > 0 ? "Partial" : order.payments.some(p => p.method === "COD") ? "COD" : "Pending";
+  const payment: Order["payment"] = financials.paid >= financials.total && financials.total > 0 ? "Paid" : financials.paid > 0 ? "Partial" : order.payments.some(p => p.method === "COD") || order.payment === "COD" ? "COD" : "Pending";
   const cancelled = order.lines.reduce((n, item) => n + item.cancelled, 0);
   const count = order.lines.reduce((n, item) => n + item.quantity, 0);
   const status = cancelled === count && count > 0 ? "Cancelled" : cancelled > 0 ? "Partially cancelled" : order.status;

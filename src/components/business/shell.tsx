@@ -14,7 +14,7 @@ const groups: NavGroup[] = [
   {label:"Inventory",icon:Boxes,items:["Inventory Overview","Stock Items","Finished Products","Raw Materials","Packaging Materials","Components","Consumables","Stock Movements","Stock Reservations","Warehouses","Stock Adjustments","Inventory Counts"]},
   {label:"Procurement",icon:ClipboardList,items:["Suppliers","Purchase Orders","Goods Receipts","Supplier Returns"]},
   {label:"Manufacturing",icon:Factory,items:["Production Dashboard","Production Orders","Work Orders","Design Approvals","Bill of Materials","Material Requirements Planning","Production Schedule","Quality Control","Waste and Rework"]},
-  {label:"Shipping",icon:Truck,items:["Shipments","Shipping Companies","Delivery Zones","Failed Deliveries","Returned Shipments","COD Reconciliation"]},
+  {label:"Shipping",icon:Truck,items:["Shipping Dashboard","Shipments","Shipping Companies","Delivery Zones","Shipping Rates","Manifests and Pickups","Failed Deliveries","Returned Shipments","COD Reconciliation"]},
   {label:"Finance",icon:Wallet,items:["Financial Overview","Payments","Invoices","Expenses","Refunds","Supplier Payments","Courier Settlements","Profitability"]},
   {label:"Marketing",icon:Megaphone,items:["Campaigns","Marketing Calendar","Coupons","Audience Segments","Referrals","Automations"]},
   {label:"Analytics",icon:BarChart3,items:["Sales Analytics","Customer Analytics","Product Analytics","Inventory Analytics","Manufacturing Analytics","Shipping Analytics","Marketing Analytics","Financial Analytics","Employee Performance"]},
