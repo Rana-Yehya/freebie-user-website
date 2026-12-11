@@ -10,7 +10,7 @@ export default function NotFoundButtons() {
         type="button"
         title="Go back home"
         onClick={() => {
-          router.push("/");
+          router.push("/store");
         }}
         className=" bg-primary hover:border-neutral-200 hover:bg-honey hover:text-white px-7 py-2.5 active:scale-95 transition-all"
       />
