@@ -3,9 +3,11 @@ import { createContext, useContext, useMemo, useState } from "react";
 import type { Customer } from "./data";
 import { normalizeOrder, seedCustomers, seedOrders, type ManagedOrder, type OrderView } from "./order-model";
 import { emptyDetails, type CustomerDetails, type Lead, type Quote } from "./crm-model";
+import { seedProducts, seedCategories, type Product } from "./product-model";
 
 type BusinessData = {
   orders: ManagedOrder[]; customers: Customer[]; views: OrderView[]; details: Record<string, CustomerDetails>; leads: Lead[]; quotes: Quote[];
+  products: Product[]; categories: string[]; addProduct: (product: Product) => void; updateProduct: (id: string, product: Product) => void; addCategory: (category: string) => void;
   addOrder: (order: ManagedOrder) => void; updateOrder: (id: string, update: (order: ManagedOrder) => ManagedOrder) => void;
   addCustomer: (customer: Customer) => void; updateCustomer: (id: string, update: (customer: Customer) => Customer) => void;
   updateDetails: (id: string, update: (details: CustomerDetails) => CustomerDetails) => void;
@@ -15,6 +17,8 @@ type BusinessData = {
 const Context = createContext<BusinessData | null>(null);
 export function BusinessDataProvider({children}:{children:React.ReactNode}) {
   const [orders,setOrders] = useState<ManagedOrder[]>(seedOrders);
+  const [products,setProducts] = useState<Product[]>(seedProducts);
+  const [categories,setCategories] = useState<string[]>(seedCategories);
   const [customerRecords,setCustomers] = useState<Customer[]>(seedCustomers);
   const [views,setViews] = useState<OrderView[]>([]);
   const [details,setDetails] = useState<Record<string, CustomerDetails>>({});
@@ -23,7 +27,8 @@ export function BusinessDataProvider({children}:{children:React.ReactNode}) {
     const related = orders.filter(order => order.customerId === customer.id && order.status !== "Draft" && order.status !== "Cancelled");
     return { ...customer, orders: related.length, spent: related.reduce((sum, order) => sum + order.total, 0) };
   }), [customerRecords, orders]);
-  return <Context.Provider value={{ orders, customers, views, details, leads, quotes,
+  return <Context.Provider value={{ orders, customers, views, details, leads, quotes, products, categories,
+    addProduct: product => setProducts(previous => [product, ...previous]), updateProduct: (id, product) => setProducts(previous => previous.map(item => item.id === id ? product : item)), addCategory: category => setCategories(previous => previous.includes(category) ? previous : [...previous, category]),
     addOrder: order => setOrders(previous => [normalizeOrder(order), ...previous]), updateOrder: (id, update) => setOrders(previous => previous.map(order => order.id === id ? normalizeOrder(update(order)) : order)),
     addCustomer: customer => setCustomers(previous => [...previous, customer]), updateCustomer: (id, update) => setCustomers(previous => previous.map(customer => customer.id === id ? update(customer) : customer)),
     updateDetails: (id, update) => setDetails(previous => ({...previous, [id]: update(previous[id] ?? emptyDetails())})),

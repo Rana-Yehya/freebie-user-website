@@ -13,7 +13,7 @@ export const STATUS_OPTIONS = {
   returns: ["None", "Requested", "Partially returned", "Returned", "Exchanged"],
 } as const;
 export type StatusKey = keyof typeof STATUS_OPTIONS;
-export type OrderItem = { id: string; name: string; variant: string; customization: string; quantity: number; unitPrice: number; cancelled: number };
+export type OrderItem = { id: string; productId?: string; variantId?: string; name: string; variant: string; customization: string; quantity: number; unitPrice: number; cancelled: number };
 export type Payment = { id: string; amount: number; method: string; date: string; kind: "Payment" | "Refund"; note: string };
 export type Shipment = { id: string; carrier: string; tracking: string; itemId: string; quantity: number; date: string };
 export type ReturnRecord = { id: string; kind: "Return" | "Exchange"; itemId: string; quantity: number; reason: string; date: string };

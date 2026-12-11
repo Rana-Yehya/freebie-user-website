@@ -10,6 +10,8 @@ import { LeadsPage, QuotationsPage } from "./crm-leads";
 import Shell, { titleForPath } from "./shell";
 import Dashboard from "./dashboard";
 import { useBusinessData } from "./business-data-provider";
+import { ProductCatalog, ProductCategories } from "./product-catalog";
+import ProductDetail from "./product-detail";
 
 export default function BusinessApp({slug}:{slug:string[]}) {
   const {orders}=useBusinessData(); const [creating,setCreating]=useState(false);
@@ -24,6 +26,9 @@ export default function BusinessApp({slug}:{slug:string[]}) {
   else if(slug[0]==="loyalty-and-rewards") content=<CustomerDirectory mode="loyalty"/>;
   else if(slug[0]==="leads") content=<LeadsPage/>;
   else if(slug[0]==="quotations") content=<QuotationsPage/>;
+  else if(slug[0]==="product-catalog" && slug[1]) content=<ProductDetail id={slug[1]}/>;
+  else if(slug[0]==="categories") content=<ProductCategories/>;
+  else if(["product-catalog","product-variants","customization-templates","product-bundles","price-lists"].includes(slug[0])) content=<ProductCatalog mode={slug[0]}/>;
   else content=<main className="inner-page"><div className="eyebrow">FREEBIE BUSINESS OS</div><h1>{titleForPath(slug[0])}</h1><p>Manage this part of your business from one place.</p><section className="panel placeholder-panel"><div className="placeholder-icon"><ChevronDown size={22}/></div><h2>{titleForPath(slug[0])} is coming soon</h2><p>This module is not available in the prototype yet. Your workspace is ready to grow with your business.</p><Link className="outline-button" href="/business">Back to dashboard</Link></section></main>;
   return <Shell current={current} onCreate={()=>setCreating(true)}>{content}{creating&&<OrderCreate onClose={()=>setCreating(false)}/>}</Shell>;
 }
