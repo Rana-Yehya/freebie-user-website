@@ -46,7 +46,7 @@ export default function NotFound() {
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/"
+              href="/store"
               className="inline-flex items-center gap-2 px-6 py-3 bg-honey text-white font-medium rounded-lg hover:bg-honey/90 transition-all duration-300 shadow-lg shadow-honey/25 hover:shadow-xl hover:shadow-honey/30 hover:-translate-y-0.5"
             >
               <img

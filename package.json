@@ -12,14 +12,20 @@
   "dependencies": {
     "@graphql-codegen/cli": "^7.2.0",
     "@graphql-codegen/typescript": "^6.1.0",
+    "@hookform/resolvers": "^7.0.13",
+    "@tanstack/react-table": "^9.3.1",
     "axios": "^1.18.1",
     "https-proxy-agent": "^9.1.0",
     "isomorphic-dompurify": "^3.19.0",
     "jwt-decode": "^4.0.0",
+    "lucide-react": "^1.90.0",
     "next": "16.2.9",
     "react": "19.2.4",
     "react-checkbox-tree": "^2.0.2",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-hook-form": "^7.93.0",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",

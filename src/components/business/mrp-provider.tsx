@@ -1,0 +1,10 @@
+"use client";
+import { createContext, useContext, useState } from 'react';
+import { makeId } from './order-model';
+import type { Bom, ProductionPlan, PurchaseRequest } from './mrp-model';
+
+const initialBoms:Bom[]=[{id:'bom-gift-v1',productId:'p-gift-box',variantId:'',version:'1.0',status:'Active',components:[{id:'bom-gift-box',itemId:'i-box',quantity:1,unit:'base',waste:2,alternativeId:'',useAlternative:false,subassembly:false,leadDays:5},{id:'bom-gift-ribbon',itemId:'i-ribbon',quantity:1.5,unit:'base',waste:5,alternativeId:'',useAlternative:false,subassembly:false,leadDays:3},{id:'bom-gift-paper',itemId:'i-paper',quantity:0.1,unit:'base',waste:3,alternativeId:'',useAlternative:false,subassembly:false,leadDays:7}]}];
+type ContextValue={boms:Bom[]; saveBom:(bom:Bom)=>void; activate:(id:string)=>void; plans:ProductionPlan[]; addPlan:(plan:ProductionPlan)=>void; removePlan:(id:string)=>void; requests:PurchaseRequest[]; addRequest:(request:PurchaseRequest)=>void};
+const Context=createContext<ContextValue|null>(null);
+export function MrpProvider({children}:{children:React.ReactNode}){const [boms,setBoms]=useState(initialBoms);const [plans,setPlans]=useState<ProductionPlan[]>([{id:'sample-plan',productId:'p-gift-box',variantId:'',quantity:30}]);const [requests,setRequests]=useState<PurchaseRequest[]>([]);return <Context.Provider value={{boms,saveBom:bom=>setBoms(current=>current.some(b=>b.id===bom.id)?current.map(b=>b.id===bom.id?bom:b):[...current,bom]),activate:id=>setBoms(current=>{const target=current.find(b=>b.id===id&&b.status==='Approved');return target?current.map(b=>b.id===id?{...b,status:'Active'}:b.productId===target.productId&&b.variantId===target.variantId&&b.status==='Active'?{...b,status:'Approved'}:b):current;}),plans,addPlan:plan=>setPlans(current=>[...current,{...plan,id:plan.id||makeId()}]),removePlan:id=>setPlans(current=>current.filter(p=>p.id!==id)),requests,addRequest:request=>setRequests(current=>[request,...current])}}>{children}</Context.Provider>}
+export function useMrp(){const context=useContext(Context);if(!context)throw new Error('MRP provider is missing');return context;}

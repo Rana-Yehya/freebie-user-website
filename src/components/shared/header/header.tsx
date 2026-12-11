@@ -102,7 +102,7 @@ export default function Header({
             {/* Logo */}
             <div className="flex-shrink-0">
               <Link
-                href="/"
+                href="/store"
                 title="Home"
                 className="flex items-center justify-center w-10 h-10 rounded-full bg-white shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105"
               >
@@ -118,7 +118,7 @@ export default function Header({
             <nav className="hidden lg:flex items-center justify-center flex-1">
               <ul className="flex items-center gap-1">
                 <li>
-                  <HeaderNavItem href="/" title="Home" scrolled={scrolled} />
+                  <HeaderNavItem href="/store" title="Home" scrolled={scrolled} />
                 </li>
                 <li>
                   <HeaderNavItem
