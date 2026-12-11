@@ -1,38 +1,29 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown, Download, Filter, Plus, Search } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import OrderCreate from "./order-create";
 import OrderList from "./order-list";
 import OrderDetail from "./order-detail";
+import { CustomerDirectory, CustomerProfile } from "./crm-customers";
+import { LeadsPage, QuotationsPage } from "./crm-leads";
 import Shell, { titleForPath } from "./shell";
-import Dashboard, { OrderTable, Status } from "./dashboard";
-import { money, type Customer, type Order } from "./data";
+import Dashboard from "./dashboard";
 import { useBusinessData } from "./business-data-provider";
 
-function downloadCSV(rows: string[][], name: string) { const csv=rows.map(row=>row.map(cell=>`"${cell.replaceAll('"','""')}"`).join(",")).join("\n"); const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url); }
-function ListPage({kind,orders,customers,onCreate}:{kind:"orders"|"customers";orders:Order[];customers:Customer[];onCreate:()=>void}) {
-  const [query,setQuery]=useState(""); const [filter,setFilter]=useState("All"); const [page,setPage]=useState(1);
-  const filteredOrders=useMemo(()=>orders.filter(o=>`${o.id} ${o.customer} ${o.items}`.toLowerCase().includes(query.toLowerCase()) && (filter==="All"||o.status===filter)),[orders,query,filter]);
-  const filteredCustomers=useMemo(()=>customers.filter(c=>`${c.name} ${c.email} ${c.city}`.toLowerCase().includes(query.toLowerCase()) && (filter==="All"||c.segment===filter)),[customers,query,filter]);
-  const isOrders=kind==="orders"; const total=isOrders?filteredOrders.length:filteredCustomers.length; const pages=Math.max(1,Math.ceil(total/5)); const current=Math.min(page,pages);
-  const exportRows=()=>isOrders?downloadCSV([["Order","Customer","Product","Date","Payment","Status","Total"],...filteredOrders.map(o=>[o.id,o.customer,o.items,o.date,o.payment,o.status,String(o.total)])],"freebie-orders.csv"):downloadCSV([["Customer","Email","Phone","City","Orders","Spent"],...filteredCustomers.map(c=>[c.name,c.email,c.phone,c.city,String(c.orders),String(c.spent)])],"freebie-customers.csv");
-  return <main className="inner-page"><div className="page-heading"><div><div className="eyebrow">{isOrders ? "COMMERCE" : "CUSTOMERS"}</div><h1>{isOrders ? "Orders" : "All customers"}</h1><p>{isOrders ? "Manage and keep track of all your orders." : "Get to know and manage your customer relationships."}</p></div><div className="heading-actions"><button className="outline-button" onClick={exportRows}><Download size={15}/> Export</button>{isOrders && <button className="quick-create" onClick={onCreate}><Plus size={15}/> Create order</button>}</div></div><div className="list-stats"><div><span>Total {kind}</span><strong>{isOrders?orders.length:customers.length}</strong><small>Sample workspace records</small></div><div><span>{isOrders?"In production":"Returning customers"}</span><strong>{isOrders?orders.filter(o=>o.status==="In production").length:customers.filter(c=>c.orders>1).length}</strong><small>Across your workspace</small></div><div><span>{isOrders?"Awaiting confirmation":"Customer value"}</span><strong>{isOrders?orders.filter(o=>o.status==="New").length:money(customers.reduce((a,c)=>a+c.spent,0))}</strong><small>Based on sample data</small></div></div><section className="panel list-panel"><div className="list-header"><div><h2>{isOrders?"All orders":"Customer directory"}</h2><p>{total} {kind} found</p></div><div className="list-controls"><label className="table-search"><Search size={15}/><span className="sr-only">Search {kind}</span><input value={query} onChange={e=>{setQuery(e.target.value);setPage(1);}} placeholder={`Search ${kind}...`}/></label><label className="filter-select"><Filter size={15}/><span className="sr-only">Filter {kind}</span><select value={filter} onChange={e=>{setFilter(e.target.value);setPage(1);}}><option>All</option>{(isOrders?["New","In production","Ready to ship","Delivered","Awaiting approval"]:["Loyal customer","Returning","New customer"]).map(x=><option key={x}>{x}</option>)}</select></label></div></div>{isOrders?<OrderTable orders={filteredOrders.slice((current-1)*5,current*5)}/>:<div className="table-wrap"><table className="data-table"><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>LOCATION</th><th>SEGMENT</th><th>ORDERS</th><th className="align-end">TOTAL SPENT</th><th/></tr></thead><tbody>{filteredCustomers.slice((current-1)*5,current*5).map(c=><tr key={c.id}><td><Link href={`/business/customers/${c.id}`} className="customer-cell customer-link"><span className="avatar">{c.initials}</span><span><strong>{c.name}</strong><small>{c.email}</small></span></Link></td><td>{c.phone}</td><td>{c.city}, Egypt</td><td><Status value={c.segment}/></td><td>{c.orders}</td><td className="align-end strong-cell">{money(c.spent)}</td><td><Link href={`/business/customers/${c.id}`} aria-label={`View ${c.name}`}><ArrowRight size={15}/></Link></td></tr>)}</tbody></table></div>}{total===0&&<div className="empty-state">No {kind} match your search. Try another filter.</div>}<div className="pagination"><span>Showing {total ? (current-1)*5+1 : 0}–{Math.min(current*5,total)} of {total}</span><div><button disabled={current===1} onClick={()=>setPage(current-1)}>Previous</button><span>Page {current} of {pages}</span><button disabled={current===pages} onClick={()=>setPage(current+1)}>Next</button></div></div></section></main>;
-}
-function Detail({slug,orders,customers}:{slug:string[];orders:Order[];customers:Customer[]}) {
-  const isOrder=slug[0]==="orders"; const order=orders.find(o=>o.id===slug[1]);const customer=customers.find(c=>c.id===slug[1]);
-  if((isOrder&&!order)||(!isOrder&&!customer)) return <main className="inner-page"><h1>Record not found</h1><p>This sample record is not available.</p><Link className="text-link" href={`/business/${slug[0]}`}>Back to list</Link></main>;
-  return <main className="inner-page"><Link className="back-link" href={`/business/${slug[0]}`}><ArrowLeft size={15}/> Back to {slug[0]}</Link><div className="page-heading"><div><div className="eyebrow">{isOrder?"ORDER DETAILS":"CUSTOMER PROFILE"}</div><h1>{isOrder?`#${order?.id}`:customer?.name}</h1><p>{isOrder?`Placed ${order?.date} via ${order?.channel}`:`Customer since June 2024 · ${customer?.city}, Egypt`}</p></div>{order&&<Status value={order.status}/>}</div><div className="detail-grid"><section className="panel detail-panel"><h2>{isOrder?"Order summary":"Customer overview"}</h2>{order?<><div className="detail-line"><span>Product</span><strong>{order.items}</strong></div><div className="detail-line"><span>Payment</span><strong>{order.payment}</strong></div><div className="detail-line"><span>Order total</span><strong>{money(order.total)}</strong></div><div className="detail-line"><span>Delivery location</span><strong>{order.city}, Egypt</strong></div></>:<><div className="detail-line"><span>Email</span><strong>{customer?.email}</strong></div><div className="detail-line"><span>Phone</span><strong>{customer?.phone}</strong></div><div className="detail-line"><span>Total orders</span><strong>{customer?.orders}</strong></div><div className="detail-line"><span>Lifetime spend</span><strong>{money(customer?.spent||0)}</strong></div></>}</section><section className="panel detail-panel"><h2>{isOrder?"Customer":"Notes & activity"}</h2>{order?<><p>{order.customer}</p><p>{order.city}, Egypt</p><Link className="text-link" href="/business/customers">View customers <ArrowRight size={15}/></Link></>:<p>No internal notes yet. More customer tools are coming soon.</p>}</section></div></main>;
-}
 export default function BusinessApp({slug}:{slug:string[]}) {
-  const {orders,customers}=useBusinessData(); const [creating,setCreating]=useState(false);
+  const {orders}=useBusinessData(); const [creating,setCreating]=useState(false);
   const current=slug.length?`/business/${slug[0]}`:"/business";
   let content:React.ReactNode;
   if(!slug.length) content=<Dashboard orders={orders} onCreate={()=>setCreating(true)}/>;
   else if(slug[0]==="orders" && slug[1]) content=<OrderDetail id={slug[1]}/>;
   else if(slug[0]==="orders" || slug[0]==="draft-orders") content=<OrderList key={slug[0]} drafts={slug[0]==="draft-orders"} onCreate={()=>setCreating(true)}/>;
-  else if(slug[0]==="customers" && slug[1]) content=<Detail slug={slug} orders={orders} customers={customers}/>;
-  else if(slug[0]==="customers") content=<ListPage kind="customers" orders={orders} customers={customers} onCreate={()=>setCreating(true)}/>;
+  else if(slug[0]==="customers" && slug[1]) content=<CustomerProfile id={slug[1]}/>;
+  else if(slug[0]==="customers") content=<CustomerDirectory/>;
+  else if(slug[0]==="customer-segments") content=<CustomerDirectory mode="segments"/>;
+  else if(slug[0]==="loyalty-and-rewards") content=<CustomerDirectory mode="loyalty"/>;
+  else if(slug[0]==="leads") content=<LeadsPage/>;
+  else if(slug[0]==="quotations") content=<QuotationsPage/>;
   else content=<main className="inner-page"><div className="eyebrow">FREEBIE BUSINESS OS</div><h1>{titleForPath(slug[0])}</h1><p>Manage this part of your business from one place.</p><section className="panel placeholder-panel"><div className="placeholder-icon"><ChevronDown size={22}/></div><h2>{titleForPath(slug[0])} is coming soon</h2><p>This module is not available in the prototype yet. Your workspace is ready to grow with your business.</p><Link className="outline-button" href="/business">Back to dashboard</Link></section></main>;
   return <Shell current={current} onCreate={()=>setCreating(true)}>{content}{creating&&<OrderCreate onClose={()=>setCreating(false)}/>}</Shell>;
 }
