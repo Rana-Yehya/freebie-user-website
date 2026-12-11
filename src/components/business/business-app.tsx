@@ -13,6 +13,7 @@ import { useBusinessData } from "./business-data-provider";
 import { ProductCatalog, ProductCategories } from "./product-catalog";
 import ProductDetail from "./product-detail";
 import { InventoryDetail, InventoryPage } from "./inventory-pages";
+import { BomPage, MrpPage } from "./mrp-pages";
 
 export default function BusinessApp({slug}:{slug:string[]}) {
   const {orders}=useBusinessData(); const [creating,setCreating]=useState(false);
@@ -29,6 +30,8 @@ export default function BusinessApp({slug}:{slug:string[]}) {
   else if(slug[0]==="quotations") content=<QuotationsPage/>;
   else if(slug[0]==="product-catalog" && slug[1]) content=<ProductDetail id={slug[1]}/>;
   else if(slug[0]==="categories") content=<ProductCategories/>;
+  else if(slug[0]==="bill-of-materials") content=<BomPage/>;
+  else if(slug[0]==="material-requirements-planning") content=<MrpPage/>;
   else if(slug[0]==="stock-items" && slug[1]) content=<InventoryDetail id={slug[1]}/>;
   else if(["inventory-overview","stock-items","finished-products","raw-materials","packaging-materials","components","consumables","stock-movements","stock-reservations","warehouses","stock-adjustments","inventory-counts"].includes(slug[0])) content=<InventoryPage key={slug[0]} mode={slug[0]}/>;
   else if(["product-catalog","product-variants","customization-templates","product-bundles","price-lists"].includes(slug[0])) content=<ProductCatalog mode={slug[0]}/>;
