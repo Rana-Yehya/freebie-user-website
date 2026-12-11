@@ -2,11 +2,13 @@
 import { useState } from "react";
 import { Plus, Trash2, X } from "lucide-react";
 import { useBusinessData } from "./business-data-provider";
+import { useInventory } from "./inventory-provider";
 import { CHANNELS, initialsFor, makeId, stamp, today, type ManagedOrder, type OrderItem } from "./order-model";
 
 const newLine = (): OrderItem => ({ id: makeId(), name: "", variant: "", customization: "", quantity: 1, unitPrice: 0, cancelled: 0 });
 export default function OrderCreate({ onClose }: { onClose: () => void }) {
   const { customers, orders, products, addCustomer, addOrder } = useBusinessData();
+  const { reserveOrder } = useInventory();
   const [customerId, setCustomerId] = useState(customers[0]?.id ?? "new");
   const [name, setName] = useState(""); const [email, setEmail] = useState(""); const [phone, setPhone] = useState(""); const [city, setCity] = useState("Cairo");
   const [lines, setLines] = useState<OrderItem[]>([newLine()]);
@@ -19,9 +21,10 @@ export default function OrderCreate({ onClose }: { onClose: () => void }) {
     const existing = customers.find(customer => customer.id === customerId);
     if ((!existing && (name.trim().length < 2 || !city.trim())) || lines.some(line => !line.name.trim() || !Number.isInteger(line.quantity) || line.quantity < 1 || !Number.isFinite(line.unitPrice) || line.unitPrice < 0) || !Number.isFinite(discount) || discount < 0 || discount > subtotal || !Number.isFinite(shippingFee) || shippingFee < 0) { setError("Choose a customer, add valid items and quantities, and check the discount and shipping amounts."); return; }
     const customer = existing ?? { id: makeId(), name: name.trim(), initials: initialsFor(name), email: email.trim(), phone: phone.trim(), city: city.trim(), orders: 0, spent: 0, segment: "New customer" };
-    if (!existing) addCustomer(customer);
     const maxNumber = Math.max(1048, ...orders.map(order => Number(order.id.replace(/^FB-/, "")) || 0));
     const order: ManagedOrder = { id: `FB-${maxNumber + 1}`, customerId: customer.id, customer: customer.name, initials: customer.initials, date: today(), items: "", total: 0, payment: "Pending", status: draft ? "Draft" : "New", channel, city: customer.city, lines, payments: [], shipments: [], returns: [], cancellations: [], documents: [], activity: [{ id: makeId(), message: draft ? "Draft created" : "Order created", date: stamp() }], statuses: { design: "Not required", production: "Not started", quality: "Not checked", fulfilment: "Unfulfilled", shipping: "Not shipped", returns: "None" }, recipient: recipient.trim() || customer.name, recipientPhone: recipientPhone.trim() || customer.phone, address: address.trim(), occasion: occasion.trim(), giftMessage: giftMessage.trim(), notes: notes.trim(), internalNotes: internalNotes.trim(), discount, coupon: coupon.trim(), shippingFee };
+    if (!draft) { const inventoryError = reserveOrder(order, products); if (inventoryError) { setError(inventoryError); return; } }
+    if (!existing) addCustomer(customer);
     addOrder(order); onClose();
   }
   return <div className="modal-overlay"><section className="modal order-modal" role="dialog" aria-modal="true" aria-labelledby="create-order-title"><div className="modal-head"><div><h2 id="create-order-title">Create order</h2><p>Build an order or save it as a draft. Sample workspace only.</p></div><button type="button" className="icon-button" onClick={onClose} aria-label="Close dialog"><X size={18}/></button></div>

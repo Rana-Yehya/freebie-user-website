@@ -11,7 +11,7 @@ const groups: NavGroup[] = [
   {label:"Customers",icon:Users,items:["All Customers","Leads","Customer Segments","Loyalty and Rewards"]},
   {label:"Communication & Support",icon:LifeBuoy,items:["Unified Inbox","Support Tickets","SLA Management","Saved Replies"]},
   {label:"Products",icon:Gift,items:["Product Catalog","Categories","Product Variants","Customization Templates","Product Bundles","Price Lists"]},
-  {label:"Inventory",icon:Boxes,items:["Inventory Overview","Finished Products","Raw Materials","Packaging Materials","Stock Movements","Stock Reservations","Warehouses","Stock Adjustments","Inventory Counts"]},
+  {label:"Inventory",icon:Boxes,items:["Inventory Overview","Stock Items","Finished Products","Raw Materials","Packaging Materials","Components","Consumables","Stock Movements","Stock Reservations","Warehouses","Stock Adjustments","Inventory Counts"]},
   {label:"Procurement",icon:ClipboardList,items:["Suppliers","Purchase Orders","Goods Receipts","Supplier Returns"]},
   {label:"Manufacturing",icon:Factory,items:["Production Dashboard","Production Orders","Work Orders","Design Approvals","Bill of Materials","Material Requirements Planning","Production Schedule","Quality Control","Waste and Rework"]},
   {label:"Shipping",icon:Truck,items:["Shipments","Shipping Companies","Delivery Zones","Failed Deliveries","Returned Shipments","COD Reconciliation"]},
