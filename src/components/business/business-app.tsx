@@ -17,6 +17,7 @@ import { BomPage, MrpPage } from "./mrp-pages";
 import { ProductionPage } from "./production-pages";
 import { ProductionDetail } from "./production-detail";
 import { ShippingDetail, ShippingPage } from "./shipping-pages";
+import { FinancePage } from "./finance-pages";
 
 export default function BusinessApp({slug}:{slug:string[]}) {
   const {orders}=useBusinessData(); const [creating,setCreating]=useState(false);
@@ -35,6 +36,7 @@ export default function BusinessApp({slug}:{slug:string[]}) {
   else if(slug[0]==="categories") content=<ProductCategories/>;
   else if(slug[0]==="production-orders" && slug[1]) content=<ProductionDetail id={slug[1]}/>;
   else if(["production-dashboard","production-orders","work-orders","production-schedule","design-approvals","quality-control","waste-and-rework"].includes(slug[0])) content=<ProductionPage key={slug[0]} mode={slug[0]}/>;
+  else if(["financial-overview","payments","invoices","expenses","refunds","supplier-payments","profitability","cash-flow"].includes(slug[0])) content=<FinancePage key={slug[0]} mode={slug[0]}/>;
   else if(slug[0]==="shipments" && slug[1]) content=<ShippingDetail id={slug[1]}/>;
   else if(["shipping-dashboard","shipments","shipping-companies","delivery-zones","shipping-rates","manifests-and-pickups","failed-deliveries","returned-shipments","cod-reconciliation","courier-settlements","shipping-analytics"].includes(slug[0])) content=<ShippingPage key={slug[0]} mode={slug[0]}/>;
   else if(slug[0]==="bill-of-materials") content=<BomPage/>;

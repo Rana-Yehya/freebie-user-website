@@ -9,6 +9,7 @@ import { ProductionProvider } from "@/components/business/production-provider";
 import { MrpProvider } from "@/components/business/mrp-provider";
 import { ShippingProvider } from "@/components/business/shipping-provider";
 import "./shipping.css";
+import "./finance.css";
 export default function BusinessLayout({children}:{children:React.ReactNode}) {
   return <BusinessDataProvider><InventoryProvider><MrpProvider><ProductionProvider><ShippingProvider>{children}</ShippingProvider></ProductionProvider></MrpProvider></InventoryProvider></BusinessDataProvider>;
 }
