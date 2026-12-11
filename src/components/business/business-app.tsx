@@ -18,6 +18,8 @@ import { ProductionPage } from "./production-pages";
 import { ProductionDetail } from "./production-detail";
 import { ShippingDetail, ShippingPage } from "./shipping-pages";
 import { FinancePage } from "./finance-pages";
+import { UnifiedInbox } from "./support-inbox";
+import { Helpdesk, SavedReplies, SlaManagement } from "./support-helpdesk";
 
 export default function BusinessApp({slug}:{slug:string[]}) {
   const {orders}=useBusinessData(); const [creating,setCreating]=useState(false);
@@ -30,6 +32,10 @@ export default function BusinessApp({slug}:{slug:string[]}) {
   else if(slug[0]==="customers") content=<CustomerDirectory/>;
   else if(slug[0]==="customer-segments") content=<CustomerDirectory mode="segments"/>;
   else if(slug[0]==="loyalty-and-rewards") content=<CustomerDirectory mode="loyalty"/>;
+  else if(slug[0]==="unified-inbox") content=<UnifiedInbox/>;
+  else if(slug[0]==="support-tickets") content=<Helpdesk/>;
+  else if(slug[0]==="sla-management") content=<SlaManagement/>;
+  else if(slug[0]==="saved-replies") content=<SavedReplies/>;
   else if(slug[0]==="leads") content=<LeadsPage/>;
   else if(slug[0]==="quotations") content=<QuotationsPage/>;
   else if(slug[0]==="product-catalog" && slug[1]) content=<ProductDetail id={slug[1]}/>;

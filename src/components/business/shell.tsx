@@ -26,7 +26,7 @@ export function titleForPath(path: string) { return groups.flatMap(g => g.items)
 
 export default function Shell({ children, current, onCreate }: {children: React.ReactNode; current: string; onCreate: () => void}) {
   const { orders } = useBusinessData();
-  const [expanded,setExpanded] = useState<string[]>(["Workspace","Commerce","Customers","Products"]);
+  const [expanded,setExpanded] = useState<string[]>(["Workspace","Commerce","Customers","Communication & Support","Products"]);
   const [collapsed,setCollapsed] = useState(false);
   const [mobile,setMobile] = useState(false);
   const [dark,setDark] = useState(false);
