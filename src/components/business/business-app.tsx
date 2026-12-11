@@ -20,6 +20,8 @@ import { ShippingDetail, ShippingPage } from "./shipping-pages";
 import { FinancePage } from "./finance-pages";
 import { UnifiedInbox } from "./support-inbox";
 import { Helpdesk, SavedReplies, SlaManagement } from "./support-helpdesk";
+import {AbandonedPage, AnalyticsPage, AudiencePage, CalendarPage, CampaignsPage, CouponsPage, LoyaltyPage} from "./marketing-pages";
+import {AutomationsPage} from "./marketing-automations";
 
 export default function BusinessApp({slug}:{slug:string[]}) {
   const {orders}=useBusinessData(); const [creating,setCreating]=useState(false);
@@ -31,7 +33,15 @@ export default function BusinessApp({slug}:{slug:string[]}) {
   else if(slug[0]==="customers" && slug[1]) content=<CustomerProfile id={slug[1]}/>;
   else if(slug[0]==="customers") content=<CustomerDirectory/>;
   else if(slug[0]==="customer-segments") content=<CustomerDirectory mode="segments"/>;
-  else if(slug[0]==="loyalty-and-rewards") content=<CustomerDirectory mode="loyalty"/>;
+  else if(slug[0]==="loyalty-and-rewards") content=<LoyaltyPage/>;
+  else if(slug[0]==="campaigns") content=<CampaignsPage/>;
+  else if(slug[0]==="marketing-calendar") content=<CalendarPage/>;
+  else if(slug[0]==="audience-segments") content=<AudiencePage/>;
+  else if(slug[0]==="coupons") content=<CouponsPage/>;
+  else if(slug[0]==="referrals") content=<LoyaltyPage referrals/>;
+  else if(slug[0]==="automations") content=<AutomationsPage/>;
+  else if(slug[0]==="marketing-analytics") content=<AnalyticsPage/>;
+  else if(slug[0]==="abandoned-carts") content=<AbandonedPage/>;
   else if(slug[0]==="unified-inbox") content=<UnifiedInbox/>;
   else if(slug[0]==="support-tickets") content=<Helpdesk/>;
   else if(slug[0]==="sla-management") content=<SlaManagement/>;
