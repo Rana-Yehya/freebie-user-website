@@ -1,23 +1,15 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown, Download, Filter, Plus, Search, X } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { ArrowLeft, ArrowRight, ChevronDown, Download, Filter, Plus, Search } from "lucide-react";
+import OrderCreate from "./order-create";
+import OrderList from "./order-list";
+import OrderDetail from "./order-detail";
 import Shell, { titleForPath } from "./shell";
 import Dashboard, { OrderTable, Status } from "./dashboard";
 import { money, type Customer, type Order } from "./data";
 import { useBusinessData } from "./business-data-provider";
 
-const schema = z.object({ customer: z.string().trim().min(2,"Enter a customer name"), item: z.string().trim().min(2,"Enter a product name"), total: z.coerce.number<number>().positive("Enter an amount greater than zero") });
-type FormValues = z.input<typeof schema>;
-let nextOrderNumber = 1049;
-function createOrderId() { return `FB-${nextOrderNumber++}`; }
-function CreateOrder({onClose,onSave}:{onClose:()=>void;onSave:(order:Order)=>void}) {
-  const {register,handleSubmit,formState:{errors}} = useForm<FormValues>({resolver:zodResolver(schema),defaultValues:{customer:"",item:"",total:0}});
-  return <div className="modal-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><section className="modal" role="dialog" aria-modal="true" aria-labelledby="create-title"><div className="modal-head"><div><h2 id="create-title">Create order</h2><p>Add a new sample order to your workspace.</p></div><button className="icon-button" onClick={onClose} aria-label="Close dialog"><X size={18}/></button></div><form onSubmit={handleSubmit(values=>{const parsed=schema.parse(values);onSave({id:createOrderId(),customer:parsed.customer,initials:parsed.customer.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase(),items:parsed.item,total:parsed.total,date:"Jun 24, 2025",payment:"Pending",status:"New",channel:"Direct",city:"Cairo"});})}><label>Customer name<input autoFocus placeholder="e.g. Mariam Adel" {...register("customer")}/>{errors.customer && <small className="field-error">{errors.customer.message}</small>}</label><label>Product<input placeholder="e.g. Personalized gift box" {...register("item")}/>{errors.item && <small className="field-error">{errors.item.message}</small>}</label><label>Order total (EGP)<input type="number" min="0" step="0.01" {...register("total")}/>{errors.total && <small className="field-error">{errors.total.message}</small>}</label><div className="modal-actions"><button type="button" className="outline-button" onClick={onClose}>Cancel</button><button className="quick-create" type="submit">Create order</button></div></form></section></div>;
-}
 function downloadCSV(rows: string[][], name: string) { const csv=rows.map(row=>row.map(cell=>`"${cell.replaceAll('"','""')}"`).join(",")).join("\n"); const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url); }
 function ListPage({kind,orders,customers,onCreate}:{kind:"orders"|"customers";orders:Order[];customers:Customer[];onCreate:()=>void}) {
   const [query,setQuery]=useState(""); const [filter,setFilter]=useState("All"); const [page,setPage]=useState(1);
@@ -33,12 +25,14 @@ function Detail({slug,orders,customers}:{slug:string[];orders:Order[];customers:
   return <main className="inner-page"><Link className="back-link" href={`/business/${slug[0]}`}><ArrowLeft size={15}/> Back to {slug[0]}</Link><div className="page-heading"><div><div className="eyebrow">{isOrder?"ORDER DETAILS":"CUSTOMER PROFILE"}</div><h1>{isOrder?`#${order?.id}`:customer?.name}</h1><p>{isOrder?`Placed ${order?.date} via ${order?.channel}`:`Customer since June 2024 · ${customer?.city}, Egypt`}</p></div>{order&&<Status value={order.status}/>}</div><div className="detail-grid"><section className="panel detail-panel"><h2>{isOrder?"Order summary":"Customer overview"}</h2>{order?<><div className="detail-line"><span>Product</span><strong>{order.items}</strong></div><div className="detail-line"><span>Payment</span><strong>{order.payment}</strong></div><div className="detail-line"><span>Order total</span><strong>{money(order.total)}</strong></div><div className="detail-line"><span>Delivery location</span><strong>{order.city}, Egypt</strong></div></>:<><div className="detail-line"><span>Email</span><strong>{customer?.email}</strong></div><div className="detail-line"><span>Phone</span><strong>{customer?.phone}</strong></div><div className="detail-line"><span>Total orders</span><strong>{customer?.orders}</strong></div><div className="detail-line"><span>Lifetime spend</span><strong>{money(customer?.spent||0)}</strong></div></>}</section><section className="panel detail-panel"><h2>{isOrder?"Customer":"Notes & activity"}</h2>{order?<><p>{order.customer}</p><p>{order.city}, Egypt</p><Link className="text-link" href="/business/customers">View customers <ArrowRight size={15}/></Link></>:<p>No internal notes yet. More customer tools are coming soon.</p>}</section></div></main>;
 }
 export default function BusinessApp({slug}:{slug:string[]}) {
-  const {orders,customers,addOrder}=useBusinessData(); const [creating,setCreating]=useState(false);
+  const {orders,customers}=useBusinessData(); const [creating,setCreating]=useState(false);
   const current=slug.length?`/business/${slug[0]}`:"/business";
   let content:React.ReactNode;
   if(!slug.length) content=<Dashboard orders={orders} onCreate={()=>setCreating(true)}/>;
-  else if((slug[0]==="orders"||slug[0]==="customers")&&slug[1]) content=<Detail slug={slug} orders={orders} customers={customers}/>;
-  else if(slug[0]==="orders"||slug[0]==="customers") content=<ListPage kind={slug[0]} orders={orders} customers={customers} onCreate={()=>setCreating(true)}/>;
+  else if(slug[0]==="orders" && slug[1]) content=<OrderDetail id={slug[1]}/>;
+  else if(slug[0]==="orders" || slug[0]==="draft-orders") content=<OrderList key={slug[0]} drafts={slug[0]==="draft-orders"} onCreate={()=>setCreating(true)}/>;
+  else if(slug[0]==="customers" && slug[1]) content=<Detail slug={slug} orders={orders} customers={customers}/>;
+  else if(slug[0]==="customers") content=<ListPage kind="customers" orders={orders} customers={customers} onCreate={()=>setCreating(true)}/>;
   else content=<main className="inner-page"><div className="eyebrow">FREEBIE BUSINESS OS</div><h1>{titleForPath(slug[0])}</h1><p>Manage this part of your business from one place.</p><section className="panel placeholder-panel"><div className="placeholder-icon"><ChevronDown size={22}/></div><h2>{titleForPath(slug[0])} is coming soon</h2><p>This module is not available in the prototype yet. Your workspace is ready to grow with your business.</p><Link className="outline-button" href="/business">Back to dashboard</Link></section></main>;
-  return <Shell current={current} onCreate={()=>setCreating(true)}>{content}{creating&&<CreateOrder onClose={()=>setCreating(false)} onSave={order=>{addOrder(order);setCreating(false);}}/>}</Shell>;
+  return <Shell current={current} onCreate={()=>setCreating(true)}>{content}{creating&&<OrderCreate onClose={()=>setCreating(false)}/>}</Shell>;
 }

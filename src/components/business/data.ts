@@ -1,5 +1,5 @@
-export type OrderStatus = "New" | "In production" | "Ready to ship" | "Delivered" | "Awaiting approval";
-export type Order = { id: string; customer: string; initials: string; date: string; items: string; total: number; payment: "Paid" | "Pending" | "COD"; status: OrderStatus; channel: string; city: string };
+export type OrderStatus = "Draft" | "New" | "In production" | "Ready to ship" | "Delivered" | "Awaiting approval" | "Partially cancelled" | "Cancelled";
+export type Order = { id: string; customer: string; initials: string; date: string; items: string; total: number; payment: "Paid" | "Partial" | "Pending" | "COD"; status: OrderStatus; channel: string; city: string };
 export type Customer = { id: string; name: string; initials: string; email: string; phone: string; city: string; orders: number; spent: number; segment: string };
 
 export const initialOrders: Order[] = [
